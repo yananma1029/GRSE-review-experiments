@@ -1,6 +1,6 @@
 # GRSE review experiments (private)
 
-> **Current plan** — [Next steps](NEXT_STEPS_20261226_zh.md). Audit the multi-hop ablation logs and effective inputs first. CPU only.
+> **Current plan** — [Final analysis brief](NEXT_STEPS_20261227_zh.md). Analyse evolution dynamics and structured failure diagnoses from existing logs on CPU, then stop.
 
 Private working repository for the experiments added in response to the reviews of the GRSE paper
 (ARR January 2027 resubmission): code, launch scripts, raw outputs (trajectories included) and

@@ -1,6 +1,6 @@
 # 交接说明(2026-12-23)
 
-> **当前任务**　[最新工作单](NEXT_STEPS_20261226_zh.md) 先做 cat1 消融日志与执行输入核验，仅 CPU。GPU 重评和 P0-C1 均未启动。
+> **当前任务**　[收尾分析工作单](NEXT_STEPS_20261227_zh.md) 只用已有日志分析演化轨迹和结构化失败诊断，CPU 完成后暂停。
 >
 > **2026-12-24 进展**　P0-C0 第一步完成：[edit_effectiveness_audit_20261224/STATUS_zh.md](edit_effectiveness_audit_20261224/STATUS_zh.md)（18 个 Qwen LoCoMo 运行的 inventory、candidates、iterations）。
 >
