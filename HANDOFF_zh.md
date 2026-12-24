@@ -5,6 +5,8 @@
 > **2026-12-24 进展**　P0-C0 第一步完成：[edit_effectiveness_audit_20261224/STATUS_zh.md](edit_effectiveness_audit_20261224/STATUS_zh.md)（18 个 Qwen LoCoMo 运行的 inventory、candidates、iterations）。
 >
 > **2026-12-24 进展（二）**　按 NEXT_STEPS_20261226 完成消融日志审计（CPU）：[ablation_audit/STATUS_zh.md](edit_effectiveness_audit_20261224/ablation_audit/STATUS_zh.md)；已更正 STATUS 候选总数与两处噪声推论。GPU 未启动。
+>
+> **2026-12-24 进展（三）**　按 NEXT_STEPS_20261227 完成演化曲线与结构化失败分析（CPU）：[evolution_dynamics_and_failure_analysis/STATUS_zh.md](evolution_dynamics_and_failure_analysis/STATUS_zh.md)。共 123 个运行，含已找到的 w/o structure 原始运行（003a）；open-domain 单列。原始日志打包在集群 `grse_analysis_logs_evolution_dynamics_20261224/`。完成后暂停，交本地端整理。
 
 写给接手分析的 Claude，也写给我自己。读完本文件，再读 `reference/GRSE_review_zh.md`(审稿建议，论文仓库 2d5ff41 版本)，就能接着工作。
 

@@ -1,0 +1,46 @@
+label	setting	task	actor	family	run_dir	role
+lc/qwen/c2/indep/s42	indep	temporal	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat2_indep_s42_20261208_012841_95bbf2de	table
+lc/qwen/c2/indep/s43	indep	temporal	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat2_indep_s43_20261208_013812_89d2c88a	table
+lc/qwen/c2/indep/s44	indep	temporal	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat2_indep_s44_20261208_022113_f453dfae	table
+lc/qwen/c4/indep/s42	indep	single-hop	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat4_indep_s42_20261208_062839_16e860ce	table
+lc/qwen/c4/indep/s43	indep	single-hop	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat4_indep_s43_20261208_062848_17c43bd8	table
+lc/qwen/c4/indep/s44	indep	single-hop	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat4_indep_s44_20261208_063009_370223fc	table
+lc/qwen/c3/grse/0	grse	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_s42_20261126_163216_88f22937	table
+lc/qwen/c3/mask/0	mask	open-domain	qwen	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/locomo_percat_cat3_opendomain_short_r1_20261126_165722	table
+lc/gemma/c3/grse/0	grse	open-domain	gemma	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_g31_grse_cat3_s42_20261207_002111_b68bb1bc	table
+lc/gemma/c3/mask/0	mask	open-domain	gemma	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/locomo_percat_cat3_opendomain_gemma31_cat3_default_hint_r1_20261207_015710	table
+lc/qwen/c3/grse/1	grse	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_s43_20261126_165722_5bf8a589	table
+lc/qwen/c3/mask/1	mask	open-domain	qwen	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/locomo_percat_cat3_opendomain_short_r2_20261126_165742	table
+lc/gemma/c3/grse/1	grse	open-domain	gemma	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_g31_grse_cat3_s43_20261207_010542_b68bcd07	table
+lc/gemma/c3/mask/1	mask	open-domain	gemma	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/locomo_percat_cat3_opendomain_gemma31_cat3_default_hint_r2_20261207_020936	table
+lc/qwen/c3/grse/2	grse	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_s44_20261126_165722_636bc170	table
+lc/qwen/c3/mask/2	mask	open-domain	qwen	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/locomo_percat_cat3_opendomain_short_r3_20261126_183040	table
+lc/gemma/c3/grse/2	grse	open-domain	gemma	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_g31_grse_cat3_s44_20261207_011930_635f2aaf	table
+lc/gemma/c3/mask/2	mask	open-domain	gemma	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/locomo_percat_cat3_opendomain_gemma31_cat3_default_hint_r3_20261207_022300	table
+lc/qwen/c3/g1/s42	g1	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_g1_s42_20261126_165722_4f14625b	table
+lc/qwen/c3/g1/s43	g1	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_g1_s43_20261126_165712_4fe19e14	table
+lc/qwen/c3/g1/s44	g1	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_g1_s44_20261126_180621_348897d3	table
+lc/qwen/c3/indep/s42	indep	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_indep_s42_20261208_023313_7a6f67ad	table
+lc/qwen/c3/indep/s43	indep	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_indep_s43_20261208_030024_c543241d	table
+lc/qwen/c3/indep/s44	indep	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_indep_s44_20261208_060729_beb33e25	table
+lc/qwen/c3/wo/s42	wo	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_wo_s42_20261126_165722_35afe999	table
+lc/qwen/c3/wo/s43	wo	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_wo_s43_20261126_165722_6f205b5f	table
+lc/qwen/c3/wo/s44	wo	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_wo_s44_20261126_165722_02f132ad	table
+lc/qwen/c3/grse_rerun/s42	grse	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_rerun_s42_20261210_042017_c482ccb6	user-requested repeat (not in table)
+lc/qwen/c3/grse_rerun/s43	grse	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_rerun_s43_20261210_043059_a7b649a7	user-requested repeat (not in table)
+lc/qwen/c3/grse_rerun/s44	grse	open-domain	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat3_short_rerun_s44_20261210_043919_a403db4e	user-requested repeat (not in table)
+mq/qwen/all/grse/0	grse	musique	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_mq_grse_s42_20261208_124008_854fa6a2	table
+mq/gemma/all/grse/0	grse	musique	gemma	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_g31mq_grse_s42_20261210_011214_353923ba	table
+mq/qwen/all/grse/1	grse	musique	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_mq_grse_s43_20261208_130339_3ea6bec7	table
+mq/gemma/all/grse/1	grse	musique	gemma	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_g31mq_grse_s43_20261210_060002_cd162506	table
+mq/qwen/all/grse/2	grse	musique	qwen	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_mq_grse_s44_20261208_170039_8b289e22	table
+mq/gemma/all/grse/2	grse	musique	gemma	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_g31mq_grse_s44_20261210_072447_5b8c1842	table
+mq/qwen/all/mask/0	mask	musique	qwen	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/skillevo_decentralized_qwen38_musique_fmt_r1_20261208_170059	table
+mq/qwen/all/mask/1	mask	musique	qwen	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/skillevo_decentralized_qwen38_musique_fmt_r2_20261209_123905	table
+mq/qwen/all/mask/2	mask	musique	qwen	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/skillevo_decentralized_qwen38_musique_fmt_r3_20261209_173321	table
+mq/gemma/all/mask/0	mask	musique	gemma	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/skillevo_decentralized_gemma31_musique_fmt_r1_20261210_072526	table
+mq/gemma/all/mask/1	mask	musique	gemma	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/skillevo_decentralized_gemma31_musique_fmt_r2_20261210_075757	table
+mq/gemma/all/mask/2	mask	musique	gemma	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/skillevo_decentralized_gemma31_musique_fmt_r3_20261210_091921	table
+pw/gemma/all/grse/0	grse	phantomwiki	gemma	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_phantomwiki_g31fix_grse_s42_20261220_142704_83b480dd	table
+pw/gemma/all/grse/1	grse	phantomwiki	gemma	grse	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_phantomwiki_g31fix_grse_s43_20261220_142714_340d7584	table
+pw/gemma/all/mask/0	mask	phantomwiki	gemma	mask	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/runs/maskills_phantomwiki_g31fix_r1_20261220_142825	table

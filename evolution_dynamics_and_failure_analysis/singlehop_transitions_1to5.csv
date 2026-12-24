@@ -1,0 +1,13 @@
+label,setting,correct->correct,correct->declined,correct->wrong,declined->correct,declined->declined,declined->wrong,wrong->correct,wrong->declined,wrong->wrong
+lc/qwen/c4/g1/s42,g1,251,10,13,6,18,8,18,5,124
+lc/qwen/c4/g1/s43,g1,250,4,21,10,5,17,28,,118
+lc/qwen/c4/g1/s44,g1,245,6,38,5,9,8,21,5,116
+lc/qwen/c4/grse/0,grse,226,24,28,7,15,6,22,14,111
+lc/qwen/c4/grse/1,grse,284,2,5,5,19,11,9,3,115
+lc/qwen/c4/grse/2,grse,256,9,8,10,16,9,21,10,114
+lc/qwen/c4/mask/0,mask,244,6,44,11,7,8,22,5,106
+lc/qwen/c4/mask/1,mask,257,8,17,9,17,6,17,7,115
+lc/qwen/c4/mask/2,mask,256,7,20,3,22,7,17,10,111
+lc/qwen/c4/wo/s42,wo,286,4,24,7,3,3,26,3,97
+lc/qwen/c4/wo/s43,wo,258,11,20,7,9,6,36,7,99
+lc/qwen/c4/wo/s44,wo,253,7,20,15,8,5,33,6,106

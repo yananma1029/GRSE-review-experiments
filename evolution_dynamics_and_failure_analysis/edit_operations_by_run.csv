@@ -1,0 +1,88 @@
+label,benchmark,actor,task,setting,role,ops_refined,ops_induced,ops_consolidated,ops_pruned,verdict_refine,verdict_keep,verdict_low_utility,verdict_redundant,agent_iterations_changed,agent_iterations_accepted,final_library_size
+hp/gemma/all/grse/0,hp,gemma,hotpotqa,grse,table,9,10,0,3,17,0,0,0,10,9,6
+hp/gemma/all/grse/1,hp,gemma,hotpotqa,grse,table,6,9,2,2,13,0,2,0,10,10,5
+hp/gemma/all/grse/2,hp,gemma,hotpotqa,grse,table,9,8,1,2,15,0,0,0,9,8,5
+hp/qwen/all/grse/0,hp,qwen,hotpotqa,grse,table,7,9,1,1,15,0,1,0,9,9,7
+hp/qwen/all/grse/1,hp,qwen,hotpotqa,grse,table,13,9,1,0,15,0,1,0,10,7,6
+hp/qwen/all/grse/2,hp,qwen,hotpotqa,grse,table,7,9,1,0,9,0,0,0,9,5,5
+lc/gemma/c1/grse/0,lc,gemma,multi-hop,grse,table,5,9,0,1,12,0,1,1,10,8,7
+lc/gemma/c1/grse/1,lc,gemma,multi-hop,grse,table,5,9,0,1,10,1,0,0,10,7,6
+lc/gemma/c1/grse/2,lc,gemma,multi-hop,grse,table,2,9,0,1,10,1,2,0,9,8,7
+lc/gemma/c2/grse/0,lc,gemma,temporal,grse,table,5,6,1,0,10,0,0,0,9,5,2
+lc/gemma/c2/grse/1,lc,gemma,temporal,grse,table,3,7,0,0,10,0,0,0,9,4,3
+lc/gemma/c2/grse/2,lc,gemma,temporal,grse,table,1,8,0,0,7,0,1,0,8,6,6
+lc/gemma/c4/grse/0,lc,gemma,single-hop,grse,table,3,4,0,0,8,1,0,0,5,5,4
+lc/gemma/c4/grse/1,lc,gemma,single-hop,grse,table,2,9,0,1,11,2,1,0,9,8,7
+lc/gemma/c4/grse/2,lc,gemma,single-hop,grse,table,3,9,0,2,14,0,0,0,9,8,7
+lc/qwen/c1/g1/s42,lc,qwen,multi-hop,g1,table,1,8,0,0,7,0,0,0,8,2,2
+lc/qwen/c1/g1/s43,lc,qwen,multi-hop,g1,table,2,7,0,0,8,2,1,0,9,8,6
+lc/qwen/c1/g1/s44,lc,qwen,multi-hop,g1,table,3,8,0,0,10,1,2,0,8,6,6
+lc/qwen/c1/grse/0,lc,qwen,multi-hop,grse,table,3,9,0,0,15,0,2,0,10,8,7
+lc/qwen/c1/grse/1,lc,qwen,multi-hop,grse,table,1,10,0,1,11,0,3,0,10,7,7
+lc/qwen/c1/grse/2,lc,qwen,multi-hop,grse,table,3,9,0,0,15,0,0,0,10,7,6
+lc/qwen/c1/indep/s42,lc,qwen,multi-hop,indep,table,3,10,1,1,17,0,0,0,10,9,8
+lc/qwen/c1/indep/s43,lc,qwen,multi-hop,indep,table,3,10,1,0,13,0,0,0,10,5,5
+lc/qwen/c1/indep/s44,lc,qwen,multi-hop,indep,table,3,10,0,0,11,0,0,0,10,7,7
+lc/qwen/c1/wo/s42,lc,qwen,multi-hop,wo,table,7,10,2,0,14,0,1,0,10,6,6
+lc/qwen/c1/wo/s43,lc,qwen,multi-hop,wo,table,5,9,0,0,14,0,1,0,9,8,8
+lc/qwen/c1/wo/s44,lc,qwen,multi-hop,wo,table,8,8,0,0,18,1,0,0,9,9,8
+lc/qwen/c1/wo_superseded/s43,lc,qwen,multi-hop,wo,superseded (not in table),6,10,2,0,17,1,0,0,10,9,8
+lc/qwen/c1/wo_superseded/s44,lc,qwen,multi-hop,wo,superseded (not in table),1,10,1,0,12,1,1,0,10,6,6
+lc/qwen/c2/g1/s42,lc,qwen,temporal,g1,table,5,6,0,0,10,1,0,0,7,5,5
+lc/qwen/c2/g1/s43,lc,qwen,temporal,g1,table,1,7,0,1,11,2,1,0,8,4,4
+lc/qwen/c2/g1/s44,lc,qwen,temporal,g1,table,4,8,1,0,9,1,0,0,10,8,5
+lc/qwen/c2/grse/0,lc,qwen,temporal,grse,table,3,8,1,0,13,0,0,0,8,7,7
+lc/qwen/c2/grse/1,lc,qwen,temporal,grse,table,0,6,0,0,8,0,0,0,6,3,3
+lc/qwen/c2/grse/2,lc,qwen,temporal,grse,table,4,6,1,1,10,1,1,0,7,7,4
+lc/qwen/c2/wo/s42,lc,qwen,temporal,wo,table,7,9,1,0,14,1,0,0,10,7,6
+lc/qwen/c2/wo/s43,lc,qwen,temporal,wo,table,5,9,1,0,18,0,1,0,10,8,8
+lc/qwen/c2/wo/s44,lc,qwen,temporal,wo,table,3,10,0,0,10,0,0,0,10,6,6
+lc/qwen/c2/wo_superseded/s43,lc,qwen,temporal,wo,superseded (not in table),7,10,1,0,12,2,1,0,10,8,8
+lc/qwen/c2/wo_superseded/s44,lc,qwen,temporal,wo,superseded (not in table),3,10,0,0,4,0,0,0,10,2,2
+lc/qwen/c4/g1/s42,lc,qwen,single-hop,g1,table,4,8,0,0,11,0,0,0,9,6,5
+lc/qwen/c4/g1/s43,lc,qwen,single-hop,g1,table,2,8,0,1,10,2,2,0,8,6,6
+lc/qwen/c4/g1/s44,lc,qwen,single-hop,g1,table,2,7,0,1,11,0,0,0,9,8,5
+lc/qwen/c4/grse/0,lc,qwen,single-hop,grse,table,1,9,0,1,11,0,2,0,10,9,8
+lc/qwen/c4/grse/1,lc,qwen,single-hop,grse,table,1,8,0,0,8,0,0,0,8,4,4
+lc/qwen/c4/grse/2,lc,qwen,single-hop,grse,table,5,8,0,1,11,1,1,0,9,9,7
+lc/qwen/c4/wo/s42,lc,qwen,single-hop,wo,table,5,8,0,0,15,2,0,0,9,9,8
+lc/qwen/c4/wo/s43,lc,qwen,single-hop,wo,table,4,10,2,0,17,0,0,0,10,10,7
+lc/qwen/c4/wo/s44,lc,qwen,single-hop,wo,table,5,10,2,0,10,0,0,0,10,4,4
+lc/qwen/c4/wo_superseded/s43,lc,qwen,single-hop,wo,superseded (not in table),8,8,0,0,18,0,1,0,10,10,8
+lc/qwen/c4/wo_superseded/s44,lc,qwen,single-hop,wo,superseded (not in table),8,8,0,0,18,1,0,0,10,10,8
+pw/gemma/all/grse/2,pw,gemma,phantomwiki,grse,table,10,5,0,0,14,0,0,0,9,8,5
+pw/qwen/all/grse/0,pw,qwen,phantomwiki,grse,table,7,8,1,0,12,0,1,2,8,6,5
+pw/qwen/all/grse/1,pw,qwen,phantomwiki,grse,table,10,8,0,0,12,0,0,1,10,7,6
+pw/qwen/all/grse/2,pw,qwen,phantomwiki,grse,table,7,6,0,0,12,1,1,0,9,8,5
+lc/gemma/c3/grse/0,lc,gemma,open-domain,grse,table,5,9,0,0,14,1,0,0,10,8,7
+lc/gemma/c3/grse/1,lc,gemma,open-domain,grse,table,0,7,0,0,6,0,0,0,7,3,3
+lc/gemma/c3/grse/2,lc,gemma,open-domain,grse,table,1,9,0,0,8,0,0,0,9,5,5
+lc/qwen/c2/indep/s42,lc,qwen,temporal,indep,table,3,9,0,1,18,0,0,0,10,9,8
+lc/qwen/c2/indep/s43,lc,qwen,temporal,indep,table,3,10,1,0,14,0,0,0,10,8,7
+lc/qwen/c2/indep/s44,lc,qwen,temporal,indep,table,5,10,1,1,17,0,0,0,10,9,8
+lc/qwen/c3/g1/s42,lc,qwen,open-domain,g1,table,2,7,0,0,13,4,1,0,8,7,7
+lc/qwen/c3/g1/s43,lc,qwen,open-domain,g1,table,2,8,0,0,13,0,1,0,9,7,6
+lc/qwen/c3/g1/s44,lc,qwen,open-domain,g1,table,8,8,0,0,16,1,2,1,10,10,8
+lc/qwen/c3/grse/0,lc,qwen,open-domain,grse,table,3,9,0,0,10,0,0,0,9,4,4
+lc/qwen/c3/grse/1,lc,qwen,open-domain,grse,table,1,10,0,0,12,1,0,0,10,7,7
+lc/qwen/c3/grse/2,lc,qwen,open-domain,grse,table,3,10,1,0,8,0,0,0,10,4,4
+lc/qwen/c3/grse_rerun/s42,lc,qwen,open-domain,grse,user-requested repeat (not in table),1,9,0,0,7,1,1,0,9,7,7
+lc/qwen/c3/grse_rerun/s43,lc,qwen,open-domain,grse,user-requested repeat (not in table),4,10,0,0,12,0,0,0,10,8,8
+lc/qwen/c3/grse_rerun/s44,lc,qwen,open-domain,grse,user-requested repeat (not in table),5,10,0,0,14,1,1,0,10,8,8
+lc/qwen/c3/indep/s42,lc,qwen,open-domain,indep,table,5,9,1,0,19,0,0,0,10,10,8
+lc/qwen/c3/indep/s43,lc,qwen,open-domain,indep,table,0,10,0,0,10,0,0,0,10,4,4
+lc/qwen/c3/indep/s44,lc,qwen,open-domain,indep,table,1,9,0,0,16,0,0,0,9,8,8
+lc/qwen/c3/wo/s42,lc,qwen,open-domain,wo,table,2,10,1,0,10,1,0,0,10,8,6
+lc/qwen/c3/wo/s43,lc,qwen,open-domain,wo,table,2,10,2,0,10,0,0,0,10,8,6
+lc/qwen/c3/wo/s44,lc,qwen,open-domain,wo,table,2,9,0,0,12,0,1,0,10,6,5
+lc/qwen/c4/indep/s42,lc,qwen,single-hop,indep,table,3,9,0,0,13,0,0,0,10,8,7
+lc/qwen/c4/indep/s43,lc,qwen,single-hop,indep,table,3,10,2,1,15,0,0,0,10,10,6
+lc/qwen/c4/indep/s44,lc,qwen,single-hop,indep,table,3,8,0,0,15,1,0,0,9,9,8
+mq/gemma/all/grse/0,mq,gemma,musique,grse,table,11,10,0,2,16,1,0,0,10,9,7
+mq/gemma/all/grse/1,mq,gemma,musique,grse,table,10,10,0,1,17,2,0,0,10,8,7
+mq/gemma/all/grse/2,mq,gemma,musique,grse,table,3,10,1,0,10,0,0,0,10,7,6
+mq/qwen/all/grse/0,mq,qwen,musique,grse,table,14,10,2,0,18,0,0,0,10,9,7
+mq/qwen/all/grse/1,mq,qwen,musique,grse,table,5,10,1,1,10,0,0,0,10,8,6
+mq/qwen/all/grse/2,mq,qwen,musique,grse,table,7,10,1,0,10,0,0,0,10,6,5
+pw/gemma/all/grse/0,pw,gemma,phantomwiki,grse,table,7,7,1,0,11,0,0,0,9,6,4
+pw/gemma/all/grse/1,pw,gemma,phantomwiki,grse,table,9,8,2,0,12,0,0,0,10,8,5
