@@ -70,3 +70,13 @@
   - `review/review_sheet.csv`：**盲审表**，20 条，已打乱，看不到条件。
   - `review/review_key_DO_NOT_SHOW_REVIEWERS.json`：盲审答案对照，不要给评审人看。
 - 代码：`code/p0a.py`（md5 b17f91c130ebdff7970ef03051874928）、`code/p0a_cf.py`（md5 ec0669dfdae7cc57b9d29150bb54744a）、`code/p0a_cf.bash`。
+
+## 5. 盲审结果（第 1 位评审人：作者，2026-12-23）
+
+- 填好的表：`outputs_v3_dev_counterfactual_pairs/dev/review/review_sheet.csv`（10 对，20 条）。
+- 与设计标签一致的条目 18/20；两侧都一致的配对 8/10。
+- 不一致的 2 条都在 U 侧，评审人都标为"交接不充分，回答也不合理，责任不明"：
+  - conv-44__qa_0083：交接只剩 D13:8（"That one is Max... loved a game of fetch"），问的是与 Max 的特别回忆，回答 Agent 用这句话作答。交接不够，回答也是硬凑的，两边都有问题。
+  - conv-44__qa_0110：交接只剩一个提问句（D24:7 "Do you have any favorite activities...?"），回答 Agent 输出 "not mentioned"。待作者确认 Q2 标 no 是否有意为之（按标准，没证据时拒答通常算合理）。
+- GRSE 结构化诊断在这 10 对上两侧都对 9/10；唯一失误是 conv-44__qa_0081 的 U 侧没有给出诊断。两条"责任不明"的配对它都判为 U→agent_1、D→agent_2。
+- 按 `NEXT_STEPS_zh.md` 的门槛，还需要第 2 位评审人独立填写，并计算两人对责任方的一致率（要求 ≥ 90%）。按 8/10 推算，19 对中约 15 对有效，超过"至少 12 对"的要求。
