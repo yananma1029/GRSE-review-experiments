@@ -1,0 +1,12 @@
+lc/qwen/c2/indep/s42	indep	temporal	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat2_indep_s42_20261208_012841_95bbf2de
+lc/qwen/c2/indep/s43	indep	temporal	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat2_indep_s43_20261208_013812_89d2c88a
+lc/qwen/c2/indep/s44	indep	temporal	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat2_indep_s44_20261208_022113_f453dfae
+lc/qwen/c4/indep/s42	indep	single-hop	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat4_indep_s42_20261208_062839_16e860ce
+lc/qwen/c4/indep/s43	indep	single-hop	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat4_indep_s43_20261208_062848_17c43bd8
+lc/qwen/c4/indep/s44	indep	single-hop	/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/grpo/runs/grpo_rebuttal_cat4_indep_s44_20261208_063009_370223fc
+lc/qwen/c2/grse/0	grse	temporal	<scratch copy of 003a config.json + grpo/options.json>/grpo_locomo_cat2_structured_20261004_174358_50714a64
+lc/qwen/c2/grse/1	grse	temporal	<scratch copy of 003a config.json + grpo/options.json>/grpo_locomo_cat2_structured_s43_20261011_042034_b688f890
+lc/qwen/c2/grse/2	grse	temporal	<scratch copy of 003a config.json + grpo/options.json>/grpo_locomo_cat2_structured_s44_20261011_034540_e13e8020
+lc/qwen/c4/grse/0	grse	single-hop	<scratch copy of 003a config.json + grpo/options.json>/grpo_locomo_cat4_structured_20261005_020245_f7b43b30
+lc/qwen/c4/grse/1	grse	single-hop	<scratch copy of 003a config.json + grpo/options.json>/grpo_locomo_cat4_structured_s43_20261011_114935_79d5e49a
+lc/qwen/c4/grse/2	grse	single-hop	<scratch copy of 003a config.json + grpo/options.json>/grpo_locomo_cat4_structured_s44_20261011_125904_3c846d63
