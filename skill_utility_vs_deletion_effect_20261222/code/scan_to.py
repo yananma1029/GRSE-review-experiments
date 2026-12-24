@@ -1,22 +1,18 @@
-import json,glob,sys,collections,os
-W=sys.argv[1]
-c=collections.Counter()
-for lib in sorted(os.listdir(W+"/libs")):
-    for f in glob.glob(f"{W}/libs/{lib}/mask_credit/*.json"):
-        d=json.load(open(f)); r=str(d.get("raw_response",""))
-        c[(lib,"mask","to" if ("timed out" in r.lower() or "error" in r.lower()[:40]) else "ok")]+=1
-    for f in glob.glob(f"{W}/libs/{lib}/grse_credit/*.json"):
-        s=open(f).read()
-        c[(lib,"grse","err" if '"error"' in s[:30] else ("to" if "APITimeoutError" in s or "timed out" in s.lower() else "ok"))]+=1
-    for f in glob.glob(f"{W}/libs/{lib}/rollouts/*.json"):
-        s=open(f).read()
-        if "APITimeoutError" in s or "Request timed out" in s: c[(lib,"roll","to")]+=1
-        else: c[(lib,"roll","ok")]+=1
-    for f in glob.glob(f"{W}/libs/{lib}/delete/*/*.json"):
-        s=open(f).read()
-        c[(lib,"del","to" if ("timed out" in s.lower()) else "ok")]+=1
-libs=sorted({k[0] for k in c})
-print("lib mask(ok/to) grse(ok/to/err) roll(ok/to) del(ok/to)")
-for l in libs:
-    g=lambda p,s:c[(l,p,s)]
-    print(l, f"{g('mask','ok')}/{g('mask','to')}", f"{g('grse','ok')}/{g('grse','to')}/{g('grse','err')}", f"{g('roll','ok')}/{g('roll','to')}", f"{g('del','ok')}/{g('del','to')}")
+"""Count critic outputs that record a failed LLM call (same rule as p0b.call_failed), per library.
+usage: python3 scan_to.py <work dir>     (run from the directory that holds p0b.py)"""
+import ast, collections, glob, json, os, sys
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "p0b.py")).read()
+fn = [n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "call_failed"][0]
+ns = {}
+exec(compile(ast.Module([fn], []), "call_failed", "exec"), ns)
+W = sys.argv[1]
+print("lib grse(ok/failed) mask(ok/failed) rollouts deletion_runs")
+for lib in sorted(os.listdir(f"{W}/libs")):
+    c = collections.Counter()
+    for ph in ("grse_credit", "mask_credit"):
+        for f in glob.glob(f"{W}/libs/{lib}/{ph}/*.json"):
+            c[(ph, ns["call_failed"](ph, json.load(open(f))))] += 1
+    n_roll = len(glob.glob(f"{W}/libs/{lib}/rollouts/*.json"))
+    n_del = len(glob.glob(f"{W}/libs/{lib}/delete/*/*.json"))
+    print(lib, f"{c[('grse_credit', False)]}/{c[('grse_credit', True)]}",
+          f"{c[('mask_credit', False)]}/{c[('mask_credit', True)]}", n_roll, n_del)

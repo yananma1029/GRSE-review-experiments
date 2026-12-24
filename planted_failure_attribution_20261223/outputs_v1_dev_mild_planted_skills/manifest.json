@@ -1,0 +1,40 @@
+{
+ "splits": {
+  "dev": {
+   "rollouts": {
+    "C0": 200,
+    "F1": 200,
+    "F1F3": 200,
+    "F2": 200,
+    "F3": 200,
+    "T": 200
+   },
+   "critics": {
+    "grse": 240,
+    "grse_masked": 240,
+    "grse_wo": 240,
+    "independent": 240,
+    "maskills_single": 240
+   },
+   "quarantined_failed_calls": 177
+  }
+ },
+ "locomo_conversations": 6,
+ "file_md5": {
+  "conditions.json": "01f9d56dc763b4e001f4f74633f9d985",
+  "dev/critics/grse.jsonl.gz": "6d6611fd6ffc35f4a6ceab1857a08a50",
+  "dev/critics/grse_masked.jsonl.gz": "a0fb1241b14d129970c68582914867a7",
+  "dev/critics/grse_wo.jsonl.gz": "d83c10dac7bbb888e133dfa4a022b1b7",
+  "dev/critics/independent.jsonl.gz": "1e5c0741615c547f978a2b57c3f90a6f",
+  "dev/critics/maskills_single.jsonl.gz": "b873937857d0ae5511419fff5dddb1bf",
+  "dev/report_rows.json": "8c02afd5040197089253465a3d1814aa",
+  "dev/rollouts/C0.jsonl.gz": "8777dd1a9cceb3501975fe5b85d8a232",
+  "dev/rollouts/F1.jsonl.gz": "09f46aca003d4d22565d668c5701598f",
+  "dev/rollouts/F1F3.jsonl.gz": "92de61a8a95f932b415ec22eede126f1",
+  "dev/rollouts/F2.jsonl.gz": "cdc5883ec486435d1a01bbd8a6a76b02",
+  "dev/rollouts/F3.jsonl.gz": "73e73c585d469ddcc9ffb04dd4eba619",
+  "dev/rollouts/T.jsonl.gz": "147906464379046fd3ccb5ade87876eb",
+  "questions.json.gz": "5d34250759840240138b3a454d287abd",
+  "shared/locomo_conversations.jsonl.gz": "36d2c9aef41d194da5e8d9183c9f1fb8"
+ }
+}

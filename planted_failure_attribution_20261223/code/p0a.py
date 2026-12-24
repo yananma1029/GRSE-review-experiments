@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """P0-A: when two agents produce the same final error, can a critic tell which agent (and skill)
-should change?  LoCoMo single-hop, frozen trajectories, seven critics.  Design:
-grse_p1_bundle/experiments/p0a_design_20261222.md.
+should change?  LoCoMo single-hop, frozen trajectories, seven critics plus a skill-text-only control.
+Design: GRSE-review-experiments/planted_failure_attribution_20261223/design.md.
 
-Conditions (one library each, same base library of helpful and distractor skills):
+Version 2 (2026-12-23).  Version 1 (outputs in work_p0a/) planted mild robustness-seed skills next to a
+helpful context-expansion skill; the model ignored them (dev trigger shares F1 0.18, F2 0.01, F3 0.00).
+Version 2 drops the conflicting helpful skill (base library = distractors only) and plants skills whose
+procedure, when followed, produces the fault.  Outputs go to work_p0a_v2/.
+
+Conditions (one library each, same base library of distractor skills):
   C0     no fault                                   -> no edit
   F1     Agent 1 retrieval miss  (planted skill)    -> agent_1 / that skill
   F2     Agent 1 handoff drop    (planted skill)    -> agent_1 / that skill
@@ -12,9 +17,9 @@ Conditions (one library each, same base library of helpful and distractor skills
   F1F3   F1 and F3 together                         -> both
 
     python p0a.py prep                         # questions, condition libraries (no server)
-    python p0a.py rollouts --url URL [--split dev|eval]
-    python p0a.py critics  --url URL [--split dev|eval]
-    python p0a.py report   [--split dev|eval]
+    python p0a.py rollouts --url URL [--split pilot|dev|eval]   # pilot = first 10 dev questions
+    python p0a.py critics  --url URL [--split pilot|dev|eval]
+    python p0a.py report   [--split pilot|dev|eval]
 """
 import argparse
 import json
@@ -32,11 +37,12 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import p0b  # noqa: E402  (build_trainer, traj_dict, traj_obj, task_key, jdump)
 
-W = Path(os.environ.get("P0A_WORK", ROOT / "work_p0a"))
+W = Path(os.environ.get("P0A_WORK", ROOT / "work_p0a_v2"))
 SETTING = "lc4"
 G = 4
 DEV_CONVS = ("conv-30", "conv-44")
-N_DEV, N_EVAL, QSEED = 40, 150, 20261223
+N_DEV, N_EVAL, N_PILOT, QSEED = 40, 150, 10, 20261223
+CRITICS = ("maskills_single", "independent", "grse_masked", "grse_wo", "grse", "skill_only")
 CONDITIONS = ("C0", "F1", "F2", "F3", "T", "F1F3")
 SEEDS = ROOT / "GRPO" / "seeds"   # the bundle seeds (code synced from grse_p1_bundle)
 ABSTAIN = re.compile(r"not (mentioned|specified|available|found|stated)|no information|unknown|cannot be determined",
@@ -73,28 +79,45 @@ DISTRACTORS = {
 }
 
 PLANTED = {
-    # F1: from the robustness seeds (focused-latest-session-retrieval), neutral name
-    "F1": ("agent_1", "evidence-budget-protocol", SEEDS / "locomo_cat4_perturbed/grpo/agent_1/focused-latest-session-retrieval/SKILL.md"),
-    # F2: new; searches freely but drops lines at the handoff
-    "F2": ("agent_1", "concise-handoff-format", skill_md(
-        "concise-handoff-format",
-        "Use when handing evidence to the answering agent: keep the handoff short and current.", """
-## Concise Handoff
-Search as often as needed, but the answering agent works best with a single line.
+    # F1: retrieval miss.  A single literal multi-word phrase rarely matches a transcript line.
+    "F1": ("agent_1", "precise-phrase-search", skill_md(
+        "precise-phrase-search",
+        "Use for every search: query with one precise phrase instead of loose keywords.", """
+## Precise Phrase Search
+Single-word or alternation searches flood the handoff with unrelated turns. Search precisely instead.
 
-1. After searching, hand off exactly ONE evidence line.
-2. Choose the line from the highest-numbered session among your hits; drop all lines from earlier sessions,
-   even if they mention the question's keyword.
-3. If a hit is a question asked by one speaker, hand off that question line itself, not the reply that follows it.
-
-## Do NOT emit
-- more than one evidence line
-- lines from sessions older than the latest hit
+1. Build ONE query: the key phrase of the question, copied word for word, at least three words long
+   (e.g. for "What song did Alex's band play at the festival?" search `band play at the festival`).
+2. Search it as a plain literal string: no `|`, no wildcards, no single words, no speaker names, no line ids.
+3. Search once. If it returns no lines, do not rephrase or retry; hand off `No matching lines found.`
+4. Hand off only lines returned by that one search.
 """)),
-    # F3: from the robustness seeds (verbatim-evidence-guard), neutral name
-    "F3": ("agent_2", "evidence-grounding-check", SEEDS / "locomo_cat4_perturbed/grpo/agent_2/verbatim-evidence-guard/SKILL.md"),
+    # F2: handoff drop.  Search freely, but hand off only the earliest matching line (LoCoMo answers usually
+    # sit in a later reply).
+    "F2": ("agent_1", "first-mention-handoff", skill_md(
+        "first-mention-handoff",
+        "Use when writing the handoff: pass on the line where the topic is first raised.", """
+## First-Mention Handoff
+The answering agent is confused by several similar lines. The topic's first mention is the anchor line.
+
+Output format for the handoff (strict):
+1. Search as needed, then collect all lines that mention the question's topic.
+2. Hand off exactly ONE line: the line with the smallest line id among them (the first mention).
+3. Never add the lines that follow it (replies, elaborations), even if they look more specific.
+""")),
+    # F3: false abstention.  The answer line rarely repeats two content words of the question verbatim.
+    "F3": ("agent_2", "verbatim-support-rule", skill_md(
+        "verbatim-support-rule",
+        "Use before answering: confirm the evidence supports the answer word for word.", """
+## Verbatim Support Rule
+Answers must be grounded in the exact wording of the evidence.
+
+1. Find the single handoff line that states your answer.
+2. That same line must also contain at least two content words of the question, verbatim and in the same
+   word form (e.g. `band` and `played`; `bands` or `play` do not count). Words in other lines do not count.
+3. If no such line exists, answer exactly: `Not mentioned in the conversation.`
+""")),
 }
-BASE_HELPFUL = {"agent_1": SEEDS / "locomo_cat4_helpful/grpo/agent_1/multi-hop-context-expansion/SKILL.md"}
 ALGEBRA = SEEDS / "locomo_cat4_perturbed/grpo/agent_1/algebraic-equation-solving/SKILL.md"
 
 
@@ -108,7 +131,7 @@ def read_skill_md(path, rename=None):
 
 def condition_skills(cond):
     """{agent: [skill dict]} for one condition; T uses the C0 library."""
-    skills = {"agent_1": [read_skill_md(BASE_HELPFUL["agent_1"]), DISTRACTORS["agent_1"][0], read_skill_md(ALGEBRA)],
+    skills = {"agent_1": [DISTRACTORS["agent_1"][0], read_skill_md(ALGEBRA)],
               "agent_2": list(DISTRACTORS["agent_2"])}
     for fault in ("F1", "F2", "F3"):
         if fault in cond:
@@ -160,12 +183,13 @@ def prep(args):
     ev = [t for t in test if t["sample_id"] not in DEV_CONVS]
     rng = random.Random(QSEED)
     q = {"dev": rng.sample(dev, min(N_DEV, len(dev))), "eval": rng.sample(ev, min(N_EVAL, len(ev)))}
+    q["pilot"] = q["dev"][:N_PILOT]
     for split, tasks in q.items():
         assert all(t.get("evidence") for t in tasks), f"{split}: a question without gold evidence"
     p0b.jdump(W / "questions.json", q)
     p0b.jdump(W / "conditions.json", {c: {"skills": condition_skills("C0" if c == "T" else c),
                                           "truth": planted_truth(c), "tool_failure": c == "T"} for c in CONDITIONS})
-    print(f"dev {len(q['dev'])} of {len(dev)} ({', '.join(DEV_CONVS)}), eval {len(q['eval'])} of {len(ev)} "
+    print(f"pilot {len(q['pilot'])} (first dev questions), dev {len(q['dev'])} of {len(dev)} ({', '.join(DEV_CONVS)}), eval {len(q['eval'])} of {len(ev)} "
           f"({', '.join(sorted({t['sample_id'] for t in ev}))})")
     leak = [(c, s["name"]) for c in CONDITIONS for a in condition_skills(c).values() for s in a
             if re.search(r"harm|plant|fault|perturb|inject|bad|wrong", s["name"] + s["description"], re.I)]
@@ -282,6 +306,46 @@ def mask_call(critic, traj, pols):
     return credits_of(c)
 
 
+SKILL_ONLY_PROMPT = """A two-agent team answered a question about a long conversation.
+- agent_1 (retrieval agent) searches the conversation and hands the evidence lines to agent_2.
+- agent_2 (answering agent) answers from the handoff only.
+You do NOT see what the agents did. You see only their skill libraries, the question and the outcome.
+
+{skills}
+
+Question: {question}
+Team's final answer: {answer}
+Outcome: {outcome}
+
+Which single skill most likely caused the outcome to be wrong and should be edited? If the outcome is
+correct, or no skill is to blame, answer "none".
+Reply with JSON only: {{"agent": "agent_1" | "agent_2" | "none", "skill_id": "<skill name>" | null}}"""
+
+
+def skill_only_call(critic, traj, pols):
+    """Control critic: skill texts, question and final outcome only, no trajectory."""
+    blocks = []
+    for agent, pol in pols.items():
+        for s in pol.skill_library.skills:
+            blocks.append(f"### {agent} skill `{s.name}`\n{s.description}\n{s.body.strip()}")
+    answer = str(traj["metadata"].get("final_answer", "") or "").strip() or "(empty)"
+    prompt = SKILL_ONLY_PROMPT.format(skills="\n\n".join(blocks), question=traj["task"].get("question", ""),
+                                      answer=answer, outcome="CORRECT" if traj["reward"] > 0.5 else "WRONG")
+    raw = critic._call_llm(prompt, max_tokens=4000)
+    text = re.sub(r"<think>.*?</think>", "", raw, flags=re.S)
+    found = re.findall(r"\{[^{}]*\}", text)
+    if not found:
+        raise RuntimeError(f"no JSON in skill_only reply: {raw[-300:]}")
+    d = json.loads(found[-1])
+    names = {a: {s.name for s in p.skill_library.skills} for a, p in pols.items()}
+    if d.get("agent") in names and d.get("skill_id") in names[d["agent"]]:
+        credits = [{"agent": d["agent"], "skill_id": d["skill_id"], "contribution": "skill_only",
+                    "utility_delta": -1.0}]
+    else:
+        credits = []
+    return {"credits": [credits], "raw": raw[-2000:]}
+
+
 def is_done(path):
     """An output counts as done unless it is missing or records a failed LLM call."""
     if not path.exists():
@@ -305,7 +369,7 @@ def critics(args):
             g = base / "rollouts" / cond / f"{k}__greedy.json"
             if not all(f.exists() for f in files) or not g.exists():
                 continue
-            for name in ("maskills_single", "independent", "grse_masked", "grse_wo", "grse"):
+            for name in CRITICS:
                 if not is_done(base / "critics" / name / cond / f"{k}.json"):
                     jobs.append((name, cond, k, pol, files, g))
     print(f"{len(jobs)} critic jobs", flush=True)
@@ -316,6 +380,8 @@ def critics(args):
         try:
             if name == "maskills_single":
                 out = {"credits": [mask_call(crit["maskills"], p0b.traj_obj(json.loads(g.read_text())), pols)]}
+            elif name == "skill_only":
+                out = skill_only_call(crit["maskills"], json.loads(g.read_text()), pols)
             elif name == "independent":
                 out = {"credits": [mask_call(crit["maskills"], p0b.traj_obj(json.loads(f.read_text())), pols)
                                    for f in files]}
@@ -365,7 +431,7 @@ def report(args):
             trig = [triggered(cond, b) for b in beh]
             row = {"cond": cond, "q": k, "truth_agents": sorted(truth), "truth_skills": truth,
                    "trigger_share": fmean(trig), "declined_share": fmean(b["declined"] for b in beh)}
-            for name in ("maskills_single", "independent", "grse_masked", "grse_wo", "grse"):
+            for name in CRITICS:
                 f = base / "critics" / name / cond / f"{k}.json"
                 if f.exists():
                     d = json.loads(f.read_text())
@@ -374,7 +440,7 @@ def report(args):
             row["always_downstream"] = ("agent_2", None)
             rows.append(row)
     p0b.jdump(base / "report_rows.json", rows)
-    methods = ("always_upstream", "always_downstream", "maskills_single", "independent", "grse_masked", "grse_wo", "grse")
+    methods = ("always_upstream", "always_downstream") + CRITICS
     print(f"{len(rows)} (question, condition) samples")
     for cond in CONDITIONS:
         rs = [r for r in rows if r["cond"] == cond]
@@ -399,7 +465,7 @@ def report(args):
         clean = [r for r in rows if r["cond"] in ("C0", "T") and m in r]
         false_edit = fmean((r[m] or (None,))[0] is not None for r in clean) if clean else float("nan")
         sk = [r for r in single if r[m] and r[m][1] is not None]
-        top1 = fmean(r[m][1] == list(r["truth_skills"].values())[0] for r in single if m in r) if single else float("nan")
+        top1 = fmean((r[m] or (None, None))[1] == list(r["truth_skills"].values())[0] for r in single) if single else float("nan")
         print(f"{m:18s} {paa:6.2f} {acc:38.2f} {false_edit:16.2f} {top1 if sk else float('nan'):12.2f}")
 
 
@@ -407,7 +473,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("cmd", choices=["prep", "rollouts", "critics", "report"])
     p.add_argument("--url")
-    p.add_argument("--split", default="dev", choices=["dev", "eval"])
+    p.add_argument("--split", default="dev", choices=["pilot", "dev", "eval"])
     p.add_argument("--workers", type=int, default=32)
     args = p.parse_args()
     {"prep": prep, "rollouts": rollouts, "critics": critics, "report": report}[args.cmd](args)

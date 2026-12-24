@@ -41,8 +41,8 @@
 | 审稿编号 | 本仓库目录 | 回答的问题 | 状态 |
 |---|---|---|---|
 | P1 统计复核 | `paired_significance_tests_20261222/` | 主表差异是否稳健 | 完成，未写进论文 |
-| P0-B | `skill_utility_vs_deletion_effect_20261222/` | critic 给技能的 utility 是否和删除效果一致 | 在跑 |
-| P0-A | `planted_failure_attribution_20261223/` | 最终错误相同时，critic 能否找出该负责的 agent 和技能 | 开发集在跑 |
+| P0-B | `skill_utility_vs_deletion_effect_20261222/` | critic 给技能的 utility 是否和删除效果一致 | PhantomWiki 12 个库和 LoCoMo 35 个库已完成且无超时；最后 1 个库(lc4_mask_r3_it2)预计 2026-12-23 20:00(北京时间)完成，之后导出 |
+| P0-A | `planted_failure_attribution_20261223/` | 最终错误相同时，critic 能否找出该负责的 agent 和技能 | **暂停，待决定**：两版故障植入都没触发，见 `status_and_options_zh.md` |
 | P0-C | (未开始) | 在相同编辑预算下，选哪个技能来改的价值 | 审稿列为"资源允许时"再做，尚未决定 |
 | P1 其他项 | (未开始) | critic 分别只读 reward、rank、advantage 的对比；交接依赖程度；成本 | 见第 7 节 |
 
@@ -88,6 +88,8 @@
 
 完整设计见 `planted_failure_attribution_20261223/design.md`。
 
+> **2026-12-23 现状：** 第 1 版(开发集 40 题)和第 2 版(预实验 10 题)的故障触发率都远低于 0.5，有效配对数为 0。原因是 Agent 把技能当软建议、优先执行角色提示词里的硬规则。两版结果、轨迹、原因分析和可选方案(A 受控反事实轨迹 / B 写进硬规则 / C 换模型 / D 放弃)见 `planted_failure_attribution_20261223/status_and_options_zh.md`，请先在那里做决定。下面是第 1 版的原始计划。
+
 - 实验设置：
   - 任务：LoCoMo single-hop，题目只取测试会话。开发集为 conv-30、conv-44 的 40 题；最终集为另外 4 个会话的 150 题，尚未开跑。
   - 条件：C0(无故障)、F1(Agent 1 检索漏查)、F2(Agent 1 检索到了但交接时漏传)、F3(Agent 2 证据充分却拒答)、T(工具报错，不应改技能)、F1F3(双故障)。
@@ -111,7 +113,7 @@
 ## 7. 待办和待决
 
 1. P0-B 跑完并补跑超时 → 导出到本仓库 → 分析(第 5 节)。
-2. P0-A 开发集报告 → 决定是否调整 → 最终集 → 盲标 → 第二轮 PhantomWiki。
+2. P0-A：先按 `status_and_options_zh.md` 第 4、5 节决定方案 → 开发集 → 最终集 → 盲标 → 第二轮 PhantomWiki。
 3. P1 剩余项：
    - critic 分别只读 reward、rank、advantage 的对比：可以在 P0-A 冻结的轨迹上做，成本低；
    - 交接依赖程度：下游看得到和看不到原文的配对比较；

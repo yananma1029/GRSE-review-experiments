@@ -1,0 +1,34 @@
+{
+ "splits": {
+  "pilot": {
+   "rollouts": {
+    "C0": 50,
+    "F1": 50,
+    "F1F3": 50,
+    "F2": 50,
+    "F3": 50,
+    "T": 50
+   },
+   "quarantined_failed_calls": 0,
+   "note": "critic stage stopped after 14 of 360 jobs (no valid pairs); partial critic outputs not exported"
+  }
+ },
+ "locomo_conversations": 6,
+ "file_md5": {
+  "conditions.json": "83e0d2644b729899482e217c2148bf55",
+  "pilot/critics/grse.jsonl.gz": "07b85d67a8aff752d1b807759d18b7fa",
+  "pilot/critics/grse_masked.jsonl.gz": "1f9b9594e3c4c697f2f215c09649badd",
+  "pilot/critics/grse_wo.jsonl.gz": "92bfd073937047b88c43bec064713240",
+  "pilot/critics/maskills_single.jsonl.gz": "eacf4a1a90cb2809d712e432806d1dc5",
+  "pilot/critics/skill_only.jsonl.gz": "a41b0c44f18aba46942804e842d3f540",
+  "pilot/report_rows.json": "75e6f8d49299020cef3930bfd276271c",
+  "pilot/rollouts/C0.jsonl.gz": "c21ce8833ce0ef0ce6543a25dd0303b9",
+  "pilot/rollouts/F1.jsonl.gz": "cd6695bd81f915dce12f09076d4bdae9",
+  "pilot/rollouts/F1F3.jsonl.gz": "bf36634b98c63fc942c8be80eb1b554a",
+  "pilot/rollouts/F2.jsonl.gz": "a1bdf2306fa56dbc988007b29bf5204c",
+  "pilot/rollouts/F3.jsonl.gz": "1010021a6f8c6da71a7f0212ab37331a",
+  "pilot/rollouts/T.jsonl.gz": "ecd025ee101f72585ad2b6be9273cdec",
+  "questions.json.gz": "a10382412375da314146db7419c5ad40",
+  "shared/locomo_conversations.jsonl.gz": "510306c6b743b8cedaefb1d35e46e00e"
+ }
+}

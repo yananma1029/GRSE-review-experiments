@@ -1,6 +1,8 @@
 # P0-A design draft: can a critic tell which agent to fix when the final error is the same?
 
-Status: draft for the user's review (2026-12-22). Follows section 4 P0-A of GRSE_review_zh.md.
+Status: version 1 design (2026-12-22). Follows section 4 P0-A of GRSE_review_zh.md.
+
+**Update 2026-12-23:** the planted faults did not trigger in version 1 (dev set) or version 2 (pilot), and the next step is open. See `status_and_options_zh.md` for both results, the diagnosis and the options.
 
 ## Question pool
 - LoCoMo first; PhantomWiki in a second round.

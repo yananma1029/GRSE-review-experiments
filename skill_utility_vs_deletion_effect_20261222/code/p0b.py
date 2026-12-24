@@ -414,6 +414,16 @@ def repair(args):
         q = json.loads((W / f"questions_{setting}.json").read_text())["diag"]
         for rnd in range(3):
             moved = quarantine_failed(lib)
+            # Outputs that are missing (e.g. quarantined by an earlier repair that was stopped) count too.
+            groups = load_rollouts(lib, q)
+            miss_g = sum(not (lib_dir(lib) / "grse_credit" / f"{k}.json").exists() for k in groups)
+            miss_m = sum(not (lib_dir(lib) / "mask_credit" / f"{k}__{n}.json").exists()
+                         for k, g in groups.items() for n in [f"s{r}" for r in range(G)] + ["greedy"]
+                         if n != "greedy" or g["greedy"] is not None)
+            if miss_g:
+                moved["grse_credit"] = max(moved.get("grse_credit", 0), miss_g)
+            if miss_m:
+                moved["mask_credit"] = max(moved.get("mask_credit", 0), miss_m)
             print(f"{time.strftime('%F %T')} {lib} repair round {rnd}: {moved or 'nothing to redo'}", flush=True)
             with open(W / "repair_log.jsonl", "a") as f:
                 f.write(json.dumps({"lib": lib, "round": rnd, "moved": moved, "host": os.uname().nodename,
