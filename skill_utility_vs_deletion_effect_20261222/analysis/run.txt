@@ -1,0 +1,39 @@
+Counter({'deletion_eval': 63200, 'diagnosis_rollouts': 12000, 'maskills_critic_credits': 12000, 'grse_critic_credits': 2400, 'audit_valid': 1778, 'audit_repaired': 540, 'files': 534, 'quarantined_grse_credit': 506, 'quarantined_mask_credit': 450, 'matched_empty': 157, 'audit_invalid': 56, 'greedy_empty': 47, 'audit_partial': 26, 'matched_unknown': 3, 'matched_duplicate': 1})
+(220, 22)                      delta     clear  conv_clear
+domain                                          
+locomo-multihop   0.000068  0.070175    0.210526
+locomo-singlehop  0.003636  0.071429    0.125000
+locomo-temporal  -0.001253  0.166667    0.203704
+phantomwiki       0.007469  0.113208    0.000000
+grse       215
+matched    220
+greedy     220
+train      220
+dtype: int64
+slice     scope  method  libraries  scored  total  rho_libs     rho  sign_hits   sign  clear  clear_hits  clear_sign  predicted_negative  actual_negative  negative_hits    gain  random    lift  negative_libs  abstain_gain
+  all available  greedy         48   220.0  220.0        44 -0.0132      111.0 0.5045   23.0        14.0      0.6087                37.0            102.0           15.0 -0.0028 -0.0022 -0.0006             25       -0.0015
+  all available    grse         48   215.0  220.0        44  0.1834      106.0 0.4930   23.0         8.0      0.3478               142.0             99.0           68.0  0.0022 -0.0022  0.0044             47        0.0024
+  all available matched         48   220.0  220.0        44 -0.0289      112.0 0.5091   23.0        16.0      0.6957                32.0            102.0           13.0 -0.0011 -0.0022  0.0011             22       -0.0006
+  all available   train         48   220.0  220.0        44  0.0877       75.0 0.3409   23.0         8.0      0.3478                62.0            102.0           26.0  0.0039 -0.0022  0.0061             30        0.0029
+  all    common  greedy         48   215.0  220.0        44 -0.0083      110.0 0.5116   23.0        14.0      0.6087                36.0             99.0           15.0 -0.0028 -0.0022 -0.0006             25       -0.0015
+  all    common    grse         48   215.0  220.0        44  0.1834      106.0 0.4930   23.0         8.0      0.3478               142.0             99.0           68.0  0.0022 -0.0022  0.0044             47        0.0024
+  all    common matched         48   215.0  220.0        44 -0.0289      110.0 0.5116   23.0        16.0      0.6957                32.0             99.0           13.0 -0.0011 -0.0022  0.0011             22       -0.0006
+  all    common   train         48   215.0  220.0        44  0.0793       73.0 0.3395   23.0         8.0      0.3478                60.0             99.0           25.0  0.0030 -0.0022  0.0052             29        0.0025
+      metric  n    grse  matched     diff      low    high  wins  ties  losses
+         rho 44 0.18337 -0.02890  0.21227  0.02164 0.40335    26     4      14
+        gain 48 0.00218 -0.00114  0.00332 -0.00334 0.00994    17    20      11
+abstain_gain 48 0.00238 -0.00060  0.00299 -0.00434 0.01051    21    10      17
+       signs 48 2.20833  2.29167 -0.08333 -0.41667 0.25000    21    12      15
+   resampling       metric      low   median    high
+    questions    gain_grse -0.00920  0.00221 0.01399
+    questions    lift_grse -0.00376  0.00442 0.01291
+    questions gain_matched -0.01118 -0.00118 0.00909
+    questions lift_matched -0.00757  0.00110 0.00957
+    questions     rho_diff -0.09045  0.12266 0.33079
+    questions    gain_diff -0.00689  0.00335 0.01399
+conversations    gain_grse -0.00913  0.00210 0.01360
+conversations    lift_grse -0.00387  0.00441 0.01278
+conversations gain_matched -0.01111 -0.00115 0.00931
+conversations lift_matched -0.00716  0.00107 0.01020
+conversations     rho_diff -0.09737  0.11008 0.31646
+conversations    gain_diff -0.00696  0.00322 0.01313
