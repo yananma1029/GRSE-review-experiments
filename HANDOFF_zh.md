@@ -113,6 +113,7 @@
 ## 7. 待办和待决
 
 1. P0-B 跑完并补跑超时 → 导出到本仓库 → 分析(第 5 节)。
+0. 当前请本地 Claude 审阅：`REVIEW_REQUEST_20261223_zh.md`，回复写在 `NEXT_STEPS_20261224_zh.md`。
 2. P0-A：A′ 开发集已完成 → 两人盲审 10 对(`outputs_v3_dev_counterfactual_pairs/dev/review/review_sheet.csv`) → 通过后冻结规则 → 再决定 150 题最终集。
 3. P1 剩余项：
    - critic 分别只读 reward、rank、advantage 的对比：可以在 P0-A 冻结的轨迹上做，成本低；
