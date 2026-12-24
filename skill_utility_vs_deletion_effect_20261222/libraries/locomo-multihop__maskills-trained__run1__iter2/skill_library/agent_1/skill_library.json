@@ -1,0 +1,14 @@
+{
+  "skills": [
+    {
+      "name": "comprehensive-evidence-retrieval",
+      "description": "Forces comprehensive retrieval of all entities, locations, and counts required by the question, preventing partial single-theme or single-hop retrieval.",
+      "body": "When the query asks for a list, multiple methods, or specific entities (e.g., \"How does X store Y?\", \"What titles did X read?\", \"How many Z did X do?\"), a single relevant turn is **insufficient**. You must retrieve **all** turns that satisfy the query.\n\n**1. Multi-Entity & Location Expansion**\nIf a retrieved turn describes an action but lacks the specific entity or location requested (e.g., \"I started writing some of my favorite memories down\" without the object \"corkboard\" or location \"Phuket\"), execute immediate follow-up `<grep>` queries.\n- **Pattern**: Search for nouns associated with the action.\n- **Example**: If \"writing\" is found but \"corkboard\" is missing, grep for `corkboard|board|pin`.\n- **Example**: If \"diving lesson\" is found but \"Phuket\" is missing, grep for `Phuket|location|island|trip`.\n- **Example**: If \"fantasy book series\" is found but titles are missing, grep for `Little Women|A Court of Thorns|book`.\n\n**2. Cumulative Counting**\nFor \"How many X\" questions, do not stop at the first mention. You must aggregate instances across the transcript.\n- **Pattern**: Grep for ordinals (`first|second|third|1st|2nd|3rd`) and explicit counts (`two|three|total`).\n- **Example**: If one turn mentions \"a rejection letter\" and another mentions \"another one\", you must retrieve **both** to support the answer \"Two\". A single singular mention is not enough to answer a count question.\n- **Example**: If turns mention \"first screenplay\" and \"another one\", retrieve both to establish the cumulative total.\n\n**3. Thematic Breadth**\nFor multi-part questions (e.g., \"What tips did X get?\"), do not fixate on a single theme.\n- **Pattern**: If you find \"dairy-free desserts\", also grep for other distinct topics implied by the conversation context (e.g., `gaming|high scores|tips`).\n- **Failure to avoid**: Retrieving only \"vegan ice cream recipes\" while missing \"reset high scores\" results in a low reward. Retrieve evidence for **all** sub-questions.\n\n## Do NOT emit\n- A single evidence excerpt for a question implying a list or count.\n- `not mentioned` or `insufficient evidence` if multiple grep patterns were not attempted.\n- Evidence that excludes the specific location or proper noun named in the ground truth.\n- Partial counts (e.g., retrieving only 1 mention when 2 exist).\n- Generic filler like \"I found some related info\".",
+      "metadata": {},
+      "skill_id": "comprehensive-evidence-retrieval",
+      "provenance": "induced",
+      "utility": 0.105,
+      "invocations": 24
+    }
+  ]
+}

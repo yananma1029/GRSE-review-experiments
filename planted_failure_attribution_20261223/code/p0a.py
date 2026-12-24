@@ -268,17 +268,41 @@ def triggered(cond, b):
 
 
 # ── critics ───────────────────────────────────────────────────────────────
+HANDOFF_BLOCK = re.compile(r"(Agent 1 said:\n)(.*?)(\n\nUsing ONLY)", re.S)
+
+
 def mask_handoff(d):
+    """Hide the handoff from a critic: the sender's output/action and the handoff block of the receiver's
+    input are replaced by a placeholder.  Static role text (system prompts) and the sender's tool log stay
+    visible.  Masks by message boundary, so a handoff such as NO_EVIDENCE that also occurs in a role
+    prompt is handled."""
     d = json.loads(json.dumps(d))
     s0, s1 = d["transitions"][0], d["transitions"][1]
-    handoff = s0.get("output") or s0.get("action") or ""
     for k in ("output", "action"):
         if k in s0:
             s0[k] = HIDDEN
-    if handoff and isinstance(s1.get("input"), str):
-        s1["input"] = s1["input"].replace(handoff, HIDDEN)
-    assert handoff not in json.dumps(d["transitions"][1:]) or not handoff, "handoff copy left in downstream input"
+    inp = s1.get("input")
+    if isinstance(inp, str):
+        new, n = HANDOFF_BLOCK.subn(lambda m: m.group(1) + HIDDEN + m.group(3), inp, count=1)
+        if n != 1:
+            raise ValueError("handoff block not found in downstream input")
+        s1["input"] = new
     return d
+
+
+def _test_mask_handoff():
+    def traj(h):
+        return {"transitions": [{"output": h, "action": h, "system_prompt": "reply NO_EVIDENCE if none"},
+                                {"system_prompt": "NO_EVIDENCE means nothing found",
+                                 "input": f"Question: q\n\nEvidence from upstream agents:\nAgent 1 said:\n{h}"
+                                          "\n\nUsing ONLY the evidence above, answer."}]}
+    for h in ("NO_EVIDENCE", '[D1:2] A said: "x"\n[D3:4] B said: "y \'z\'"', "", 'a "quoted" line'):
+        m = mask_handoff(traj(h))
+        assert m["transitions"][0]["output"] == HIDDEN
+        assert f"Agent 1 said:\n{HIDDEN}\n\nUsing ONLY" in m["transitions"][1]["input"]
+        assert m["transitions"][1]["system_prompt"] == "NO_EVIDENCE means nothing found"
+        if h:
+            assert h not in m["transitions"][1]["input"]
 
 
 def build_critics(trainer, tools, config):

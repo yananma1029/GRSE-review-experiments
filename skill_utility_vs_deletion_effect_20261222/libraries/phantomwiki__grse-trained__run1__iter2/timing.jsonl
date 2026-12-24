@@ -1,0 +1,4 @@
+{"phase": "rollouts", "seconds": 2131, "host": "rohpcgpu42.mayo.edu", "url": "http://localhost:19900/v1", "end": "2026-12-22 19:49:44"}
+{"phase": "grse_credit", "seconds": 1544, "host": "rohpcgpu42.mayo.edu", "url": "http://localhost:19900/v1", "end": "2026-12-22 20:15:28"}
+{"phase": "mask_credit", "seconds": 1308, "host": "rohpcgpu42.mayo.edu", "url": "http://localhost:19900/v1", "end": "2026-12-22 20:37:16"}
+{"phase": "delete", "seconds": 8253, "host": "rohpcgpu42.mayo.edu", "url": "http://localhost:19900/v1", "end": "2026-12-22 22:54:49"}

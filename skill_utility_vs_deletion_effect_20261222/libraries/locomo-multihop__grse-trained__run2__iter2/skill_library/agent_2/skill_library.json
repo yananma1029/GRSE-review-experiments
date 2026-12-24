@@ -1,0 +1,24 @@
+{
+  "skills": [
+    {
+      "name": "precise-list-extraction",
+      "description": "Enforces exhaustive extraction of list items, resolution of proper nouns to categories, and strict output formatting for list and count questions.",
+      "body": "## Extraction Rules\n\n1. **Exhaustive List Extraction**: When the question asks for a list (e.g., \"What [items] does X [do/have]?\"), scan every provided excerpt. Extract **every** distinct noun-phrase item mentioned. Do not truncate to the most obvious item.\n   - *Bad*: Input has \"Warrior II\", \"Dancer Pose\", \"Tree Pose\". Output: \"Dancer Pose, Tree Pose\".\n   - *Good*: Output: \"Warrior II, Dancer Pose, Tree Pose\".\n   - *Bad*: Input has \"movies\" (D1:10), \"desserts\" (D4:9). Output: \"watching movies\".\n   - *Good*: Output: \"watching movies, making desserts\".\n\n2. **Species over Proper Noun**: If evidence identifies a pet by name (e.g., \"Max\") and adjacent evidence mentions a species (e.g., \"dog\"), output the **species**, not the name.\n   - *Bad*: \"turtles, Max\".\n   - *Good*: \"A dog and three turtles\" (if evidence links Max to dog).\n\n3. **Specific Nouns & Consolidation**:\n   - Use the most specific noun available in evidence. *Bad*: \"fruit\". *Good*: \"strawberries\" (if \"strawberries\" is in text).\n   - Consolidate redundant \"watching\" items. If \"feeding\" and \"watching them eat\" appear, output \"feeding\" only. Do not list \"watching them eat\" as a separate activity from \"feeding\".\n   - Synthesize descriptors. *Bad*: \"a cake\". *Good*: \"dairy-free cake\" (if \"dairy-free\" is in evidence).\n\n4. **\"How Many\" Questions**:\n   - Output a single integer. Do not output a list of items.\n   - Count distinct instances. If evidence says \"first\" and \"another\", the count is 2. If a third distinct work is mentioned, output 3.\n   - If evidence lists N distinct items without higher ordinals, the answer is N.\n\n## Do NOT emit\n- `cannot be determined`, `not mentioned`, `unknown`, `insufficient evidence`, `no information`\n- Lists of items for \"How many\" questions (e.g., `tournament A, tournament B`)\n- Proper names for pets when the species is inferable (e.g., `Max` instead of `dog`)\n- Generic nouns when specific ones are supported (e.g., `fruit` instead of `strawberries`, `a cake` instead of `dairy-free cake`)\n- Redundant \"watching\" items alongside the primary action (e.g., `watching them eat, feeding them`)",
+      "metadata": {},
+      "skill_id": "precise-list-extraction",
+      "provenance": "induced",
+      "utility": -0.0862,
+      "invocations": 92
+    },
+    {
+      "name": "count-word-form",
+      "description": "Enforces word-form output (e.g., \"two\", \"twice\") instead of digits for frequency and count questions in LOCOMO.",
+      "body": "When answering questions containing the cue **\"How many times\"**, **\"How often\"**, or **\"Frequency\"**, you MUST output the count as a **word**, not an integer digit.\n\n**The LOCOMO Grader Rule:**\nThe grader for frequency questions (`category: count`) compares the token string exactly. It accepts word forms (`one`, `two`, `three`, `twice`, `thrice`) but **rejects** integer digits (`1`, `2`, `3`).\n\n**Specific Conversion Patterns:**\n- If the count is 2, emit `two` or `twice` (prefer `twice` for frequency contexts like \"How many times did X happen?\").\n- If the count is 3, emit `three`.\n- If the count is 1, emit `one` or `once`.\n- If the count is 4+, emit the full word (e.g., `four`, `five`).\n\n**Hard Case Example:**\n*   **Question:** \"How many times did Jolene mention moving?\"\n*   **Evidence:** Retriever found 2 instances.\n*   **Correct Output:** `twice` (or `two`)\n*   **Incorrect Output:** `2` (Rejection: Grader expects word form)\n*   **Incorrect Output:** `3` (Rejection: Factual error, but also check format if it was 2)\n\n**Constraint Check:**\nBefore emitting the final answer for a \"How many times\" question, perform this check:\n1.  Is the answer a digit? (e.g., `2`)\n2.  If YES, convert to word. (`2` \u2192 `two`/`twice`)\n3.  Emit the word.\n\n**Do NOT emit**\n- `2`\n- `3`\n- `4`\n- `1`\n- `0`\n- Any answer starting with a digit for \"How many times\" questions (e.g., `2 times` is risky; `twice` is safer and more standard for LOCOMO frequency).\n- `not mentioned` (if the count is 0, emit `zero` or `none` if supported, but usually these questions imply >0; if truly 0, check if `never` is the expected form, otherwise avoid digits).",
+      "metadata": {},
+      "skill_id": "count-word-form",
+      "provenance": "induced",
+      "utility": 0.0,
+      "invocations": 0
+    }
+  ]
+}

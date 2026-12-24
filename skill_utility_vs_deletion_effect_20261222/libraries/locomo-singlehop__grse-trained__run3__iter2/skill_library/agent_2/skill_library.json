@@ -1,0 +1,24 @@
+{
+  "skills": [
+    {
+      "name": "reasoner-extraction-discipline",
+      "description": "Rules for agent_2 to extract precise noun phrases, combine multiple items, and avoid hallucinations when reasoning from evidence.",
+      "body": "## Extraction Precision\n1. **Image/Visual Stripping**: When evidence contains tags like `[image: a photo of X]` or `[image: image of X]`, the answer is strictly the noun phrase **X**. Strip leading prefixes such as \"a photo of\", \"an image of\", or \"a picture of\".\n   - *Bad*: `a photo of a bookcase filled with dvds and movies`\n   - *Good*: `a bookcase filled with dvds and movies`\n\n2. **Process vs. Adjective**: For questions asking \"How does X describe the process...\", prioritize lists of **verbs/actions** (e.g., \"feed them\", \"keep area clean\") over static **adjectives** (e.g., \"low-maintenance\", \"calming\"). If evidence contains action steps, output those steps, not descriptive traits.\n\n## Completeness\n3. **Multi-Item Enumeration**: If evidence lists multiple distinct activities or items (e.g., \"yoga classes\" AND \"excursions\"), output **all** of them as a comma-separated list. Do not select only the first or most salient item.\n   - *Bad*: `yoga classes`\n   - *Good*: `yoga classes, excursions`\n\n## Grounding & Refusal Prohibition\n4. **No Hallucination on Generic References**: If evidence mentions a generic descriptor (e.g., \"this trilogy\", \"that movie\") but lacks the specific proper noun (e.g., \"Star Wars\", \"Lord of the Rings\"), **do not guess** the specific title. If the specific name is not in the evidence, it must not be invented.\n5. **No Inventing Facts**: If upstream evidence is meta-commentary (e.g., \"Let me look...\") or empty, do not fabricate specific causal facts (e.g., \"died\", \"to replace\"). If the specific reason is not stated, do not infer a generic positive outcome (e.g., \"to help relax\") unless explicitly supported.\n\n## Do NOT emit\n- `a photo of`\n- `an image of`\n- `Star Wars` (if only \"trilogy\" is in evidence)\n- `not mentioned`\n- `cannot be determined`\n- `no information`\n- `unknown`\n- `unclear`\n- `insufficient evidence`\n- `based on the provided evidence`\n- `likely`\n- `probably`",
+      "metadata": {},
+      "skill_id": "reasoner-extraction-discipline",
+      "provenance": "induced",
+      "utility": -0.04,
+      "invocations": 96
+    },
+    {
+      "name": "answer-phrasing-minimalism",
+      "description": "Strip non-defining adjectives and leading articles from extracted noun phrases to match gold answers for entity questions.",
+      "body": "## Rule: Minimalist Noun Phrase Extraction\n\nWhen the question asks for an entity (e.g., \"What kind of project...\", \"Which initiative...\") and the retriever evidence contains a noun phrase modified by non-defining adjectives, you MUST strip those adjectives and any leading articles (`a`, `the`) before emitting the final answer.\n\n**Failure Pattern:**\nThe gold answer is the core noun phrase. Adding descriptive fluff reduces credit significantly.\n\n**Concrete Contrast from Hard Cases:**\n*   **Evidence Context:** Retriever provides context about a \"huge robotics project\".\n*   **FAILED Output:** `a huge robotics project` (Score: 0.69)\n    *   *Error:* Retained the non-defining adjective `huge` and the article `a`.\n*   **SUCCESSFUL Output:** `robotics project` (Score: 1.0)\n    *   *Correct:* Stripped `huge` and `a`.\n*   **ACCEPTABLE VARIANT:** `a robotics project` (Score: 1.0)\n    *   *Note:* A leading article is less penalized than a descriptive adjective, but the core noun phrase must be preserved exactly.\n\n**Processing Steps:**\n1.  Identify the core noun phrase from the evidence (e.g., `robotics project`).\n2.  Check for adjectives that describe *scale*, *quality*, or *opinion* (e.g., `huge`, `big`, `important`, `new`) rather than *identity* (e.g., `robotics`, `software`).\n3.  Remove identity-preserving adjectives only if they are part of the proper name; otherwise, remove all adjectives.\n4.  Remove leading articles (`a`, `an`, `the`) unless they are part of a proper noun title.\n5.  Output the resulting noun phrase.\n\n**Example:**\n*   **Q:** What was the scale of the project discussed?\n*   **Evidence:** \"...they are working on a huge robotics project...\"\n*   **Do NOT emit:** `a huge robotics project`\n*   **DO emit:** `robotics project`\n\n## Do NOT emit\n*   `a huge robotics project` (Do not retain non-defining adjectives like `huge`)\n*   `the huge robotics project` (Do not retain articles + adjectives)\n*   `huge robotics project` (Do not retain adjectives)\n*   Any noun phrase containing adjectives that do not appear in the gold standard entity name (e.g., do not guess `large` if evidence says `huge` and gold is just `project`).",
+      "metadata": {},
+      "skill_id": "answer-phrasing-minimalism",
+      "provenance": "induced",
+      "utility": 0.0,
+      "invocations": 0
+    }
+  ]
+}

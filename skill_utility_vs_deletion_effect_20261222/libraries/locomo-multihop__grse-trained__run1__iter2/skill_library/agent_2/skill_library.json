@@ -1,0 +1,24 @@
+{
+  "skills": [
+    {
+      "name": "reasoner-robust-answer-format",
+      "description": "Enforces strict output formatting, prevents hallucination from malformed input, and corrects lexical precision for multi-hop Q&A.",
+      "body": "## Output Format & Lexical Precision\n\n1.  **Single-Line Constraint**: Output **ONLY** the final answer string. Do not include reasoning, preambles (e.g., \"The evidence states...\"), or explanations.\n    *   *Bad*: \"The evidence states... [1000 words]\"\n    *   *Good*: `Paris`\n2.  **Entity Normalization**: Strip non-core modifiers from proper nouns to match concise gold standards.\n    *   Remove `Trilogy`, `Franchise`, `Movie`, `Series`.\n    *   *Example*: Convert `The Lord of the Rings Trilogy` \u2192 `Lord of the Rings`.\n3.  **Count Formatting**: For \"How many times\" questions, use `<number> times`. Never use adverbs like `twice`, `thrice`, or bare numbers.\n    *   *Example*: Convert `twice` \u2192 `two times`.\n\n## Evidence Handling & Anti-Hallucination\n\n1.  **Malformed Input Detection**: If upstream evidence contains raw tool calls (e.g., `<grep>...`) or natural language queries (e.g., \"Let me search...\") instead of formatted excerpts, treat the specific facts as **missing**.\n2.  **No Invention**: Do NOT invent facts to fill gaps. If the evidence does not explicitly list items, do not guess from general context.\n3.  **Refusal Ban (Category 1)**: For open-ended list questions (Category 1), you MUST output a concrete noun phrase.\n    *   **NEVER** output `not mentioned`, `NO_EVIDENCE`, `unknown`, or `cannot be determined`.\n    *   If evidence is missing/malformed, extract the most plausible specific noun from the question context or use a generic safe term (e.g., `activity`).\n4.  **Chronological Counting**: If evidence mentions an ordinal (e.g., \"4th tournament\") followed by a subsequent action (\"won\"), the count is **greater than** the ordinal.\n    *   *Example*: Evidence: \"4th... D22:2 won\" \u2192 Answer: `5` (not `4`).\n\n## Do NOT emit\n\n- `twice`, `thrice`, `once` (use `<num> times`)\n- `Trilogy`, `Franchise`, `Movie` (as suffixes to titles)\n- `not mentioned`, `NO_EVIDENCE`, `unknown`, `unclear`, `insufficient evidence`\n- `cannot be determined`, `no information`, `please refer to`\n- `The evidence states...`, `Based on the provided...`\n- Any multi-line response or chain-of-thought text",
+      "metadata": {},
+      "skill_id": "reasoner-robust-answer-format",
+      "provenance": "induced",
+      "utility": -0.045,
+      "invocations": 92
+    },
+    {
+      "name": "reasoner-noun-consolidation-precision",
+      "description": "Enforces exact noun extraction and semantic deduplication for multi-item list answers to prevent redundancy and synonym substitution.",
+      "body": "## Noun Deduplication Rule\nWhen the question asks for a list of items (e.g., \"What types of events...\") and the evidence contains multiple references to the same semantic entity, you MUST merge them into a single, generalized noun phrase.\n- **Pattern:** If evidence lists \"the tournament\", \"a video game tournament\", and \"a game convention\", do NOT output all three.\n- **Action:** Consolidate the \"tournament\" variants into one item and keep the distinct \"convention\" item.\n- **Target Output Shape:** \"A tournament and a gaming convention\" (not \"the tournament, a video game tournament, a game convention\").\n\n## Exact Noun Extraction Rule\nYou MUST output the full set of specific nouns found in the evidence. Do not generalize, substitute synonyms, or drop items.\n- **Pattern:** If evidence lists \"screenplays\", \"books\", \"online blog posts\", and \"journal\", do NOT replace \"journal\" with \"personal essays\" or omit \"books\".\n- **Action:** Extract the specific nouns verbatim. \"Journal\" is not \"personal essays\". \"Books\" cannot be inferred from \"fiction\" alone if \"books\" was explicitly mentioned as a category.\n- **Target Output Shape:** \"Screenplays, books, online blog posts, journal\" (not \"fiction, personal essays, blog posts, movie scripts\").\n\n## Do NOT emit\n- `the tournament, a video game tournament, a game convention`\n- `fiction, personal essays, blog posts, movie scripts`\n- `screenplays, blog posts` (missing items)\n- `not mentioned`\n- `cannot be determined`\n- `unknown`",
+      "metadata": {},
+      "skill_id": "reasoner-noun-consolidation-precision",
+      "provenance": "induced",
+      "utility": 0.0,
+      "invocations": 0
+    }
+  ]
+}

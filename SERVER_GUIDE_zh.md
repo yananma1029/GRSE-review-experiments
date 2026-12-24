@@ -10,6 +10,7 @@
 | P0-B 技能 utility vs 删除效果 `skill_utility_vs_deletion_effect_20261222`：LoCoMo 全部 36 个库 | 003a/002a 共享盘 `/media/Datacenter_storage/yanan/grse_p0b_20261222/work/libs/<库ID>/` | 002a、003a 各两个 vLLM 服务(端口 19880、19881) |
 | P0-B：PhantomWiki 12 个库 | rohpc `/rodata/mi2c/banerjeei/m350052/grse_p1_bundle/experiments/p0b_20261222/work/libs/<库ID>/` | 集群 gen-a100.p(作业 4761180 已完成；4765786_4 = PhantomWiki 超时补跑。原计划放集群的 4 个 LoCoMo 库因排队太久，改回 002a/003a，用 `p0b_finish.bash` 跑) |
 | P0-A 植入故障归因 `planted_failure_attribution_20261223` | 003a 共享盘 `/media/Datacenter_storage/yanan/grse_p0b_20261222/work_p0a/{dev,eval}/` | 003a 端口 19880 |
+| P0-A A′ 反事实配对 | 003a 共享盘 `/media/Datacenter_storage/yanan/grse_p0b_20261222/work_p0a_cf/dev/` | `p0a_cf.bash <端口>`，开发集已完成并导出 |
 | P0-A 第 2 版 | 003a 共享盘 `/media/Datacenter_storage/yanan/grse_p0b_20261222/work_p0a_v2/pilot/` | 预实验已停(见 `planted_failure_attribution_20261223/status_and_options_zh.md`)；`p0a.py` 默认工作目录已改为 `work_p0a_v2/` |
 
 库 ID 和可读名称的对照：`lc1`=locomo-multihop、`lc2`=locomo-temporal、`lc4`=locomo-singlehop、`pw`=phantomwiki；`grse`/`mask` = 由 GRSE / MASkills 训练得到的库；`r1-3` = 训练 run；`it2`/`it5` = 第 2 轮 / 第 5 轮(最终)。例：`lc4_grse_r1_it5` → `locomo-singlehop__grse-trained__run1__iter5`。

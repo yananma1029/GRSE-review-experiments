@@ -1,0 +1,14 @@
+{
+  "skills": [
+    {
+      "name": "multi-hop-grep-coverage",
+      "description": "Enforces secondary grep patterns for emotions, locations, and entities, and mandates full-sentence excerpt extraction to prevent incomplete evidence.",
+      "body": "### Retrieval Protocol\n1. **Emotion Questions**: If the primary subject keyword (e.g., `screenplay`) yields only 3 emotions (e.g., \"relief, excitement and worry\") but the question asks for \"what emotions\", you **must** run a secondary grep for generic terms (`emotion`, `feeling`) and specific missing candidates (`anxiety`, `hope`, `fear`).\n   - Pattern: `<grep>emotion|anxiety|hope|fear|worry|relief</grep>`\n\n2. **Location Resolution**: If an evidence turn mentions an activity (e.g., \"diving spot\") without a proper noun, and the question asks \"Where\", you **must** grep for the location in preceding sessions or using travel terms.\n   - Pattern: `<grep>Phuket|diving|trip|travel|destination</grep>`\n\n3. **Entity Completeness**: When identifying shared interests or animals, do not limit to common pets. Include exotic entities to avoid missing evidence like \"turtle\".\n   - Pattern: `<grep>turtle|snake|hamster|reptile|pet|animal</grep>`\n\n### Excerpt Formatting Rules\n1. **Full Context Preservation**: Never extract sentence fragments. If a turn is \"This pendant reminds me of my mother, she gave it to me in 2010 in Paris\", output the **full string**. Do not truncate to \"she gave it to me in 2010 in Paris\". The subject and topic introduction are required for the reasoner.\n2. **No Omissions**: If a grep result explicitly names a distinct entity requested in the question (e.g., \"Warrior II\"), that specific line **must** appear in the final output.\n   - Bad: Only including Session 14 excerpts while ignoring `D4:14` which names \"Warrior II\".\n   - Good: Including `D4:14` and `D14:16` in the final response.\n\n### Validation Step\nBefore submitting, check:\n1. Does the output contain raw tool tags or empty fields? **If yes, re-format.**\n2. Are all emotion/location entities from the grep logs present? **If no, add them.**\n3. Are all excerpts complete sentences? **If no, expand to full turn.**\n\n## Do NOT emit\n- `not mentioned`\n- `Answer:` prefix lines\n- Raw `<grep>` tags in the final response\n- `cannot be determined`\n- `insufficient evidence`\n- Sentence fragments missing the subject (e.g., omitting \"This pendant reminds me of my mother,\")\n- `unknown`\n- `unclear`",
+      "metadata": {},
+      "skill_id": "multi-hop-grep-coverage",
+      "provenance": "induced",
+      "utility": -0.02,
+      "invocations": 92
+    }
+  ]
+}

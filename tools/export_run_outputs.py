@@ -15,7 +15,7 @@ readable names, and writes a manifest.  Nothing is filtered except:
 
 usage:
   python export_run_outputs.py skill_utility --work <p0b work dir> [--work <second work dir>] --out <dir>
-  python export_run_outputs.py planted_failure --work <p0a work dir> --out <dir>
+  python export_run_outputs.py planted_failure --work <p0a work dir> --out <dir>   (also A': work_p0a_cf)
 """
 import argparse
 import gzip
@@ -172,19 +172,24 @@ def export_planted_failure(args):
     for split_dir in sorted(p for p in work.iterdir() if p.is_dir()):
         split = split_dir.name
         info = {"rollouts": {}, "critics": {}}
-        for cond_dir in sorted((split_dir / "rollouts").glob("*")):
-            rows = []
-            for p in sorted(cond_dir.glob("*.json")):
-                qid, sample = p.stem.rsplit("__", 1)
-                rows.append({"condition": cond_dir.name, "question_id": qid, "sample": sample,
-                             "trajectory": conv.strip(load(p))})
-            info["rollouts"][cond_dir.name] = write_jsonl(out / split / "rollouts" / f"{cond_dir.name}.jsonl.gz", rows)
+        # "rollouts" (versions 1-2) or "groups" (A' counterfactual pairs: <question>__<position in group>)
+        for sub in ("rollouts", "groups"):
+            for cond_dir in sorted((split_dir / sub).glob("*")):
+                rows = []
+                for p in sorted(cond_dir.glob("*.json")):
+                    qid, sample = p.stem.rsplit("__", 1)
+                    rows.append({"condition": cond_dir.name, "question_id": qid, "sample": sample,
+                                 "trajectory": conv.strip(load(p))})
+                info["rollouts"][f"{sub}/{cond_dir.name}"] = write_jsonl(
+                    out / split / sub / f"{cond_dir.name}.jsonl.gz", rows)
         for crit_dir in sorted((split_dir / "critics").glob("*")):
             rows = [{"critic": crit_dir.name, "condition": p.parent.name, "question_id": p.stem, **load(p)}
                     for p in sorted(crit_dir.glob("*/*.json"))]
             info["critics"][crit_dir.name] = write_jsonl(out / split / "critics" / f"{crit_dir.name}.jsonl.gz", rows)
-        for p in sorted(split_dir.glob("*.json")) + sorted(split_dir.glob("*.md")) + sorted(split_dir.glob("*.csv")):
-            (out / split / p.name).write_text(p.read_text())
+        for p in sorted(split_dir.glob("*.json")) + sorted(split_dir.glob("*.md")) + sorted(split_dir.glob("*.csv")) \
+                + sorted(split_dir.glob("review/*")):
+            (out / split / p.relative_to(split_dir)).parent.mkdir(parents=True, exist_ok=True)
+            (out / split / p.relative_to(split_dir)).write_text(p.read_text())
         info["quarantined_failed_calls"] = count(split_dir / "timeout_quarantine")
         manifest["splits"][split] = info
         print(split, json.dumps(info), flush=True)

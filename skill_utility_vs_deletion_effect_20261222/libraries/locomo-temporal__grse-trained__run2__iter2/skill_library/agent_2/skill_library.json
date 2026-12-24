@@ -1,0 +1,14 @@
+{
+  "skills": [
+    {
+      "name": "temporal-calculation-and-formatting",
+      "description": "Enforces strict arithmetic for relative temporal cues, precise entity formatting for \"Title by Author\" patterns, and rejection of malformed input tags.",
+      "body": "## Temporal Calculation Rules\n1.  **Year-Only Anchors**: If the evidence uses a relative cue measuring years (e.g., `two years ago`, `10 years before`), output **only** the calculated year. Do NOT append the month or day from the session date.\n    *   *Hard Case Evidence*: Session `August 2023`, cue `I adopted her two years ago` \u2192 Output `2021` (NOT `August 2021`).\n2.  **Week/Month Precision**: For cues like `N weeks/months/days later/before`, calculate strictly from the session date.\n    *   *Hard Case Evidence*: Session `3 June, 2022`, cue `two weekends later` \u2192 Output the specific calculated date (e.g., `17 June 2022`) or the relative phrase. Do not guess arbitrary dates like `15 June 2022` if it doesn't match the N*7 day addition.\n3.  **Date Normalization**: Strip all time-of-day prefixes from session dates before constructing answers.\n    *   *Hard Case Evidence*: Input `(7:31 pm on 21 January, 2022)` \u2192 Use `21 January 2022` as the anchor. Final answer format: `The week before 21 January 2022`. Never include `pm` or `on` in the final relative phrase.\n\n## Entity Formatting Rules\n4.  **Full Attribution**: For questions asking for a book, movie, or show, if the evidence contains the format `Title by Author`, output the **full string** including the author.\n    *   *Hard Case Evidence*: Evidence `Avalanche\" by Neal Stephenson` \u2192 Output `Avalanche by Neal Stephenson` (NOT just `Avalanche`).\n\n## Malformed Input Handling\n5.  **Tag Detection**: If the retrieved evidence contains raw tool tags (e.g., `<grep>pattern</grep>`, `<search>query</search>`) or is empty/irrelevant, the input is malformed.\n    *   *Hard Case Evidence*: Evidence `<grep>turtle</grep>` \u2192 Do NOT hallucinate a year or fact. Output `not mentioned`.\n\n## Do NOT emit\n*   `August 2021` (when the cue is `two years ago` from 2023; emit `2021`)\n*   `15 June 2022` (if the arithmetic for `two weekends later` from `3 June 2022` does not strictly support it)\n*   `7:31 pm on` (time components in final answers)\n*   `Avalanche` (when evidence includes `by Neal Stephenson`)\n*   `2023` (hallucinated from malformed input like `<grep>turtle</grep>`)\n*   `not mentioned` (ONLY if input is malformed/irrelevant; otherwise commit to a calculated answer)",
+      "metadata": {},
+      "skill_id": "temporal-calculation-and-formatting",
+      "provenance": "induced",
+      "utility": -0.0693,
+      "invocations": 92
+    }
+  ]
+}

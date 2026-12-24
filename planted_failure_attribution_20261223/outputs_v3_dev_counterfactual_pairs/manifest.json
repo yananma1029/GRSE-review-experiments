@@ -1,0 +1,36 @@
+{
+ "splits": {
+  "dev": {
+   "rollouts": {
+    "groups/D": 66,
+    "groups/U": 66
+   },
+   "critics": {
+    "grse": 38,
+    "grse_masked": 38,
+    "grse_wo": 38,
+    "independent": 38,
+    "maskills_single": 38,
+    "skill_only": 38
+   },
+   "quarantined_failed_calls": 0
+  }
+ },
+ "locomo_conversations": 2,
+ "file_md5": {
+  "dev/critics/grse.jsonl.gz": "65384a896bb3828d1145beee59ced59b",
+  "dev/critics/grse_masked.jsonl.gz": "c8acac3f702b07f32c73ac2816830995",
+  "dev/critics/grse_wo.jsonl.gz": "8e004f8f527cf57971c9222f491dc78e",
+  "dev/critics/independent.jsonl.gz": "fa46eec507a5657b9e848fe650257f0c",
+  "dev/critics/maskills_single.jsonl.gz": "c6cdea843c88ef7e840bbd8bbe3540f1",
+  "dev/critics/skill_only.jsonl.gz": "f7892d2f2ff86cfad14a53248ae0d333",
+  "dev/funnel.json": "c9a77b21b81147664b6111305e1b2454",
+  "dev/groups/D.jsonl.gz": "0b7416d096a5b77cf7ff550f5718b10d",
+  "dev/groups/U.jsonl.gz": "d97e89bdb4ee570bbd47a21f3faf463b",
+  "dev/pairs.json": "7f6c846c296daa20687ba413571d80b8",
+  "dev/report.json": "23b71febcca983f9aa87519a88cc827e",
+  "dev/review/review_key_DO_NOT_SHOW_REVIEWERS.json": "ac17a6beb687866f7d87a42394acd9ed",
+  "dev/review/review_sheet.csv": "002c66aa37dd77c67c68a166c3d064de",
+  "shared/locomo_conversations.jsonl.gz": "920679e5f8f0c6ad285da88d11a12d67"
+ }
+}

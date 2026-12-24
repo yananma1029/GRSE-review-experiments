@@ -1,0 +1,14 @@
+{
+  "skills": [
+    {
+      "name": "evidence-verification-and-formatting",
+      "description": "Verifies evidence existence via adjacent-turn retrieval before citing, and strictly enforces formatted output for retriever roles.",
+      "body": "## Core Retrieval & Verification Rules\n\n1.  **Adjacent Turn Retrieval (The \"Next Turn\" Rule):**\n    When a grep result shows a **question** (e.g., `How long have you been doing X?`, `When did you buy Y?`), you **MUST** run a subsequent grep or output the turn **immediately following** that question ID. The answer is almost always in the next turn.\n    *   **Hard Case Pattern:** Grep found `D13:16` (\"How long have you been doing yoga?\"). You failed to check `D13:17`.\n    *   **Action:** If you see `D<s>:<t>` with a question mark, you **MUST** check `D<s>:<t+1>` content before citing `D<s>:<t+1>`.\n\n2.  **Temporal Anchor Expansion:**\n    If the specific entity name (e.g., `seraphim`) yields a turn without a date, perform a secondary grep for action verbs or temporal markers: `bought`, `got`, `since`, `years`, or specific dates (e.g., `2022`).\n    *   **Hard Case Pattern:** Grep `seraphim` found `D2:22` but no date. The answer was at `D2:24` referencing `2022`.\n    *   **Action:** Expand search to `<grep>seraphim|bought|got|2022</grep>`.\n\n3.  **Citation Integrity:**\n    **DO NOT** cite a turn ID (e.g., `<D13:17>`) unless you have explicitly seen its content in a tool result. Hallucinated citations like `<D13:17> Jolene said:` (with empty content) are critical failures.\n\n## Output Formatting Rules (Retriever Role)\n\n1.  **No Raw Tool Syntax:**\n    **NEVER** output raw grep queries or log lines in your final response.\n    *   **BANNED:** `<grep>D2[1-3]:|26 August|30 August</grep>`\n    *   **BANNED:** `grep -i \"yoga\" data.txt`\n\n2.  **Required Evidence Format:**\n    Only output formatted evidence excerpts in this exact shape:\n    `[D<sess>:<turn>] SPEAKER said: \"...\"`\n    *   **Example:** `[D23:1] Jolene said: \"I've been doing it for 4 years.\"`\n\n3.  **Handling No Evidence:**\n    If a grep fails or returns no relevant content, try a different pattern. If all patterns fail, report `NO_EVIDENCE`. Do not echo the tool syntax.\n\n## Do NOT emit\n\n*   Raw tool tags: `<grep>...</grep>`\n*   Hallucinated citations: `[D13:17]` without verified content\n*   Empty quotes: `Jolene said: \"\"`\n*   Refusal meta-language: \"I cannot determine\", \"insufficient evidence\", \"no information provided\"\n*   Unverified temporal claims: Do not guess dates if the adjacent turn does not contain them.",
+      "metadata": {},
+      "skill_id": "evidence-verification-and-formatting",
+      "provenance": "induced",
+      "utility": -0.0267,
+      "invocations": 92
+    }
+  ]
+}

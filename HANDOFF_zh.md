@@ -41,8 +41,8 @@
 | 审稿编号 | 本仓库目录 | 回答的问题 | 状态 |
 |---|---|---|---|
 | P1 统计复核 | `paired_significance_tests_20261222/` | 主表差异是否稳健 | 完成，未写进论文 |
-| P0-B | `skill_utility_vs_deletion_effect_20261222/` | critic 给技能的 utility 是否和删除效果一致 | PhantomWiki 12 个库和 LoCoMo 35 个库已完成且无超时；最后 1 个库(lc4_mask_r3_it2)预计 2026-12-23 20:00(北京时间)完成，之后导出 |
-| P0-A | `planted_failure_attribution_20261223/` | 最终错误相同时，critic 能否找出该负责的 agent 和技能 | **暂停，待决定**：两版故障植入都没触发，见 `status_and_options_zh.md` |
+| P0-B | `skill_utility_vs_deletion_effect_20261222/` | critic 给技能的 utility 是否和删除效果一致 | **已完成并导出**：48 个库、220 个技能，无超时残留；待分析(第 5 节) |
+| P0-A | `planted_failure_attribution_20261223/` | 最终错误相同时，critic 能否找出该负责的 agent 和技能 | 原设计两版都没触发；A′ 开发集已跑完(19 对)，**待盲审 10 对**，见 `counterfactual_dev_results_zh.md` |
 | P0-C | (未开始) | 在相同编辑预算下，选哪个技能来改的价值 | 审稿列为"资源允许时"再做，尚未决定 |
 | P1 其他项 | (未开始) | critic 分别只读 reward、rank、advantage 的对比；交接依赖程度；成本 | 见第 7 节 |
 
@@ -113,7 +113,7 @@
 ## 7. 待办和待决
 
 1. P0-B 跑完并补跑超时 → 导出到本仓库 → 分析(第 5 节)。
-2. P0-A：先按 `status_and_options_zh.md` 第 4、5 节决定方案 → 开发集 → 最终集 → 盲标 → 第二轮 PhantomWiki。
+2. P0-A：A′ 开发集已完成 → 两人盲审 10 对(`outputs_v3_dev_counterfactual_pairs/dev/review/review_sheet.csv`) → 通过后冻结规则 → 再决定 150 题最终集。
 3. P1 剩余项：
    - critic 分别只读 reward、rank、advantage 的对比：可以在 P0-A 冻结的轨迹上做，成本低；
    - 交接依赖程度：下游看得到和看不到原文的配对比较；

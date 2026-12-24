@@ -1,0 +1,14 @@
+{
+  "skills": [
+    {
+      "name": "semantic-evidence-verification",
+      "description": "Validates that count answers reflect distinct content instances, not evidence line counts, and optimizes extraction granularity for F1.",
+      "body": "## Core Logic: Content Over Count\n1. **Reject Line Counting**: If the question asks \"How many [X]?\", do **NOT** output the number of retrieved excerpts. Parse each excerpt to verify it describes a *distinct* instance of [X].\n   - **Fail**: Retriever gives 3 excerpts about hiking; Agent outputs `3`.\n   - **Fix**: Check if excerpts describe 1 trail or 3 distinct trails. If they refer to the same event, count `1`.\n2. **Granularity & Token Efficiency**: Strip possessives (`his`, `her`), prepositional phrases (`on his`, `with the`), and demonstratives (`that`, `this`) unless they are critical for disambiguation.\n   - **Fail**: `sharing it with his vegan diet group` (dilutes F1).\n   - **Fix**: `sharing vegan diet` or `teaching others`.\n3. **Source Priority (Giver > Recipient)**: When descriptions of a gift or event conflict, prioritize the **giver's initial description** or the most specific noun phrase containing the core object (e.g., `pup`, `toy`).\n   - **Fail**: Choosing recipient's `stuffed animal dog` over giver's `new pup`.\n   - **Fix**: If GT is `stuffed toy pup`, output `stuffed toy pup` or `pup`.\n4. **Format Alignment**: For \"How many\" questions, output the number in **words** (e.g., `seven`, not `7`) to match common LOCOMO ground truth formats.\n5. **Comprehensive Aggregation**: For list questions (emotions, items), scan **all** provided excerpts. Do not stop after the first two matches.\n   - **Fail**: Outputting `relief, excitement` when later excerpts mention `worry` and `hope`.\n   - **Fix**: Output `relief, excitement, worry, hope`.\n\n## Do NOT emit\n- `3` (or any digit) when the question asks \"How many\" and the context implies word-based answers; use `three`.\n- `his`, `her`, `on his`, `with the` in list items unless essential.\n- `cannot be determined` or `not mentioned`.\n- The count of evidence lines (e.g., if there are 5 excerpts, do not output `5`).\n- Recipient's vague descriptions (e.g., `stuff`) when the giver's specific description (e.g., `toy`) is available.",
+      "metadata": {},
+      "skill_id": "semantic-evidence-verification",
+      "provenance": "induced",
+      "utility": 0.0,
+      "invocations": 0
+    }
+  ]
+}
