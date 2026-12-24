@@ -1,0 +1,38 @@
+candidate counts Counter({('mask', 'accepted'): 77, ('grse', 'accepted'): 61, ('grse', 'rejected'): 17, ('mask', 'rejected'): 13, ('grse', 'no_change'): 12})
+file hash changed (may include metadata) Counter({('accepted', True): 138, ('rejected', True): 29, ('no_change', True): 12, ('rejected', False): 1})
+c1 base vs previous post abs gap n=15, negative=0, mean=0.01854, median=0.01785 over .02 5 hypothetical switches with prior baseline 4 / 30
+one accepted, post minus accepted score n=4, negative=2, mean=-0.00332, median=-0.00189
+I n=9, negative=9, mean=-0.03109, median=-0.02117
+I_prior00 n=9, negative=9, mean=-0.03126, median=-0.02201
+I_next11 n=7, negative=6, mean=-0.02609, median=-0.02776
+joint_delta n=9, negative=2, mean=0.01834, median=0.01507
+vs_best n=9, negative=8, mean=-0.02218, median=-0.01546
+vs_prev n=9, negative=3, mean=0.01850, median=0.01100
+joint below floor 0
+run 0 n=3, negative=3, mean=-0.04482, median=-0.03878
+run 1 n=3, negative=3, mean=-0.00946, median=-0.00781
+run 2 n=3, negative=3, mean=-0.03900, median=-0.02117
+c2 base vs previous post abs gap n=14, negative=0, mean=0.00738, median=0.00701 over .02 1 hypothetical switches with prior baseline 6 / 21
+one accepted, post minus accepted score n=7, negative=2, mean=0.00601, median=0.00293
+I n=5, negative=3, mean=-0.00521, median=-0.00003
+I_prior00 n=5, negative=2, mean=-0.00608, median=0.00415
+I_next11 n=4, negative=3, mean=-0.00941, median=-0.00415
+joint_delta n=5, negative=0, mean=0.03449, median=0.02628
+vs_best n=5, negative=3, mean=0.00009, median=-0.00420
+vs_prev n=5, negative=1, mean=0.03536, median=0.02634
+joint below floor 0
+c4 base vs previous post abs gap n=15, negative=0, mean=0.00845, median=0.00634 over .02 1 hypothetical switches with prior baseline 4 / 27
+one accepted, post minus accepted score n=4, negative=1, mean=0.00432, median=0.00577
+I n=9, negative=4, mean=0.00234, median=0.00453
+I_prior00 n=9, negative=4, mean=0.00484, median=0.00123
+I_next11 n=8, negative=4, mean=0.00345, median=0.00028
+joint_delta n=9, negative=5, mean=0.00034, median=-0.00502
+vs_best n=9, negative=5, mean=-0.00731, median=-0.01108
+vs_prev n=9, negative=5, mean=-0.00216, median=-0.02151
+joint below floor 2
+lc1 grse_credit historical phase seconds / planned unit, n, min median max 12 36.12 37.44 45.06
+lc1 mask_credit historical phase seconds / planned unit, n, min median max 12 5.048 10.642 27.032
+lc1 delete historical phase seconds / planned unit, n, min median max 12 3.395 4.443 9.359
+lc4 grse_credit historical phase seconds / planned unit, n, min median max 12 32.46 36.82 40.16
+lc4 mask_credit historical phase seconds / planned unit, n, min median max 12 3.436 7.352 31.572
+lc4 delete historical phase seconds / planned unit, n, min median max 12 0.708 2.348 5.458

@@ -1,6 +1,6 @@
 # GRSE review experiments (private)
 
-> **Current plan** — [Next steps](NEXT_STEPS_20261225_zh.md). Start with the CPU-only P0-C0 training log audit. P0-B is complete and A′ expansion is on hold.
+> **Current plan** — [Next steps](NEXT_STEPS_20261226_zh.md). Audit the multi-hop ablation logs and effective inputs first. CPU only.
 
 Private working repository for the experiments added in response to the reviews of the GRSE paper
 (ARR January 2027 resubmission): code, launch scripts, raw outputs (trajectories included) and
