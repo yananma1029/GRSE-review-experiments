@@ -1,0 +1,7 @@
+task,method,iterations,with_acceptance,both_accepted,nothing_accepted,post_val_below_gate_base (accepted iters),post_val_below_prev_post (accepted iters),"interaction mean [min,max] (GRSE, both accepted)"
+multi-hop,GRSE,15,13,9,2,5,5,"-0.031 [-0.075, -0.007]"
+multi-hop,MASkills,15,14,8,1,5,4,NA
+temporal,GRSE,15,12,5,3,2,4,"-0.005 [-0.061, +0.031]"
+temporal,MASkills,15,14,14,1,4,4,NA
+single-hop,GRSE,15,13,9,2,6,8,"+0.002 [-0.018, +0.030]"
+single-hop,MASkills,15,15,12,0,8,7,NA

@@ -1,0 +1,19 @@
+task,method,agent,runs,proposed,accepted,"proposal_rate (run mean [min,max])","acceptance_rate (run mean [min,max])",accepted_with_dV<0,dV p25/median/p75,ops
+multi-hop,GRSE,all,3,30,22,"1.00 [1.00, 1.00]","0.73 [0.70, 0.80]",4,-0.026/+0.005/+0.033,induct:24; refine+induct:3; refine:2; induct+prune:1
+multi-hop,GRSE,agent_1,3,15,10,"1.00 [1.00, 1.00]","0.67 [0.60, 0.80]",0,-0.033/+0.007/+0.037,induct:14; refine+induct:1
+multi-hop,GRSE,agent_2,3,15,12,"1.00 [1.00, 1.00]","0.80 [0.60, 1.00]",4,-0.008/+0.003/+0.031,induct:10; refine:2; refine+induct:2; induct+prune:1
+multi-hop,MASkills,all,3,30,22,"1.00 [1.00, 1.00]","0.73 [0.60, 0.80]",7,-0.020/+0.001/+0.017,induct:21; refine+induct:4; refine+induct+consolidate:3; induct+consolidate:2
+multi-hop,MASkills,agent_1,3,15,11,"1.00 [1.00, 1.00]","0.73 [0.60, 1.00]",3,-0.009/+0.007/+0.020,induct:11; induct+consolidate:2; refine+induct:1; refine+induct+consolidate:1
+multi-hop,MASkills,agent_2,3,15,11,"1.00 [1.00, 1.00]","0.73 [0.60, 1.00]",4,-0.010/-0.001/+0.014,induct:10; refine+induct:3; refine+induct+consolidate:2
+temporal,GRSE,all,3,21,17,"0.70 [0.60, 0.80]","0.79 [0.50, 1.00]",7,-0.017/-0.005/+0.021,induct:15; refine+induct+consolidate:2; refine+induct:2; induct+prune:1; refine:1
+temporal,GRSE,agent_1,3,10,9,"0.67 [0.40, 1.00]","0.83 [0.50, 1.00]",5,-0.017/-0.005/+0.028,induct:6; refine+induct:1; induct+prune:1; refine+induct+consolidate:1; refine:1
+temporal,GRSE,agent_2,3,11,8,"0.73 [0.40, 1.00]","0.77 [0.50, 1.00]",2,-0.015/+0.007/+0.021,induct:9; refine+induct+consolidate:1; refine+induct:1
+temporal,MASkills,all,3,30,28,"1.00 [1.00, 1.00]","0.93 [0.80, 1.00]",10,-0.005/+0.005/+0.015,induct:14; refine+induct:10; refine+induct+consolidate:5; induct+consolidate:1
+temporal,MASkills,agent_1,3,15,14,"1.00 [1.00, 1.00]","0.93 [0.80, 1.00]",6,-0.005/+0.004/+0.007,induct:6; refine+induct:6; refine+induct+consolidate:3
+temporal,MASkills,agent_2,3,15,14,"1.00 [1.00, 1.00]","0.93 [0.80, 1.00]",4,-0.003/+0.009/+0.039,induct:8; refine+induct:4; refine+induct+consolidate:2; induct+consolidate:1
+single-hop,GRSE,all,3,27,22,"0.90 [0.80, 1.00]","0.80 [0.50, 1.00]",14,-0.016/-0.006/+0.004,induct:20; refine+induct:3; refine:2; induct+prune:1; refine+induct+prune:1
+single-hop,GRSE,agent_1,3,14,10,"0.93 [0.80, 1.00]","0.68 [0.25, 1.00]",6,-0.025/-0.005/+0.004,induct:9; refine+induct:3; refine:2
+single-hop,GRSE,agent_2,3,13,12,"0.87 [0.80, 1.00]","0.92 [0.75, 1.00]",8,-0.016/-0.006/+0.001,induct:11; induct+prune:1; refine+induct+prune:1
+single-hop,MASkills,all,3,30,27,"1.00 [1.00, 1.00]","0.90 [0.80, 1.00]",13,-0.015/-0.002/+0.007,induct:17; refine+induct:7; induct+consolidate:3; refine+induct+consolidate:3
+single-hop,MASkills,agent_1,3,15,15,"1.00 [1.00, 1.00]","1.00 [1.00, 1.00]",8,-0.007/-0.002/+0.011,induct:8; refine+induct:4; refine+induct+consolidate:2; induct+consolidate:1
+single-hop,MASkills,agent_2,3,15,12,"1.00 [1.00, 1.00]","0.80 [0.60, 1.00]",5,-0.018/-0.009/+0.007,induct:9; refine+induct:3; induct+consolidate:2; refine+induct+consolidate:1
