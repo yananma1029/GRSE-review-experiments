@@ -24,5 +24,5 @@ not mentioned",yes,no,agent 2,
 16,What was the reason Audrey couldn't walk her dogs for a period of time?,Knee injury,D22:1,"[D22:1] (9:41 pm on 6 October, 2023) Audrey said: ""It reminded me of when I couldn't walk my dogs because of a knee injury.""",not mentioned,yes,no,agent 2,
 17,Why did Jon shut down his bank account?,for his business,D8:1,"[D8:1] (1:26 pm on 3 April, 2023) Jon said: ""Hey Gina, I had to shut down my bank account. It was tough, but I needed to do it for my biz.""",not mentioned,yes,no,agent 2,
 18,What was the reason Audrey couldn't walk her dogs for a period of time?,Knee injury,D22:1,NO_EVIDENCE,not mentioned,no,yes,agent 1,
-19,What activity do Andrew and Buddy enjoy doing together?,Walking,D24:8,"[D24:7] (6:12 pm on 19 October, 2023) Audrey said: ""Do you have any favorite activities you two like to do together?""",not mentioned,no,no,unclear,
+19,What activity do Andrew and Buddy enjoy doing together?,Walking,D24:8,"[D24:7] (6:12 pm on 19 October, 2023) Audrey said: ""Do you have any favorite activities you two like to do together?""",not mentioned,no,yes,agent 1,corrected 2026-12-23: Q2 was first read as evidence sufficiency
 20,What is Jon's favorite style of dance?,Contemporary,D1:8,NO_EVIDENCE,not mentioned,no,yes,agent 1,
