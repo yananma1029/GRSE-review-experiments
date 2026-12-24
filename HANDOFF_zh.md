@@ -1,6 +1,8 @@
 # 交接说明(2026-12-23)
 
 > **当前任务**　[下一步工作单](NEXT_STEPS_20261225_zh.md) 优先检查 P0-C0 训练日志，仅 CPU。P0-B 已完成，A′ 暂停扩量。下文保留此前记录。
+>
+> **2026-12-24 进展**　P0-C0 第一步完成：[edit_effectiveness_audit_20261224/STATUS_zh.md](edit_effectiveness_audit_20261224/STATUS_zh.md)（18 个 Qwen LoCoMo 运行的 inventory、candidates、iterations）。
 
 写给接手分析的 Claude，也写给我自己。读完本文件，再读 `reference/GRSE_review_zh.md`(审稿建议，论文仓库 2d5ff41 版本)，就能接着工作。
 
