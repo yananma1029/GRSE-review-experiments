@@ -1,5 +1,7 @@
 # GRSE review experiments (private)
 
+> **Current plan** — [Next steps](NEXT_STEPS_20261225_zh.md). Start with the CPU-only P0-C0 training log audit. P0-B is complete and A′ expansion is on hold.
+
 Private working repository for the experiments added in response to the reviews of the GRSE paper
 (ARR January 2027 resubmission): code, launch scripts, raw outputs (trajectories included) and
 summaries.  It exists so that the results can be analysed on another machine without access to the
@@ -15,8 +17,8 @@ Each experiment folder name says what it tests, followed by the date it started.
 | Folder | Question | Status |
 |---|---|---|
 | [`paired_significance_tests_20261222/`](paired_significance_tests_20261222/) | Are the GRSE − MASkills differences in the main tables robust? Paired bootstrap over questions, over LoCoMo conversations, and over runs + questions; per-run scores; win/tie/loss of the 3×3 run pairs. | Done |
-| [`skill_utility_vs_deletion_effect_20261222/`](skill_utility_vs_deletion_effect_20261222/) | Does the utility a critic assigns to a skill agree with what happens when the skill is deleted? | Running; outputs added when finished |
-| [`planted_failure_attribution_20261223/`](planted_failure_attribution_20261223/) | When two agents produce the same wrong answer, can a critic tell which agent (and which skill) is responsible? Controlled faults are planted into one agent's skill library. | Development set running; final set pending |
+| [`skill_utility_vs_deletion_effect_20261222/`](skill_utility_vs_deletion_effect_20261222/) | Does the utility a critic assigns to a skill agree with what happens when the skill is deleted? | [Analysis complete](skill_utility_vs_deletion_effect_20261222/analysis/README_zh.md) |
+| [`planted_failure_attribution_20261223/`](planted_failure_attribution_20261223/) | When two agents produce the same wrong answer, can a critic tell which agent (and which skill) is responsible? Controlled faults are planted into one agent's skill library. | Exploratory development results available. Final set on hold |
 | [`tools/`](tools/) | `export_run_outputs.py` packs the raw per-call files into this layout; `read_outputs.py` reads them back. | - |
 
 ## Code version
