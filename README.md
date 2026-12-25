@@ -1,6 +1,6 @@
 # GRSE review experiments (private)
 
-> **Current plan** — [Final analysis brief](NEXT_STEPS_20261227_zh.md). Analyse evolution dynamics and structured failure diagnoses from existing logs on CPU, then stop.
+> **ICML pilot** — [Handoff-conditioned credit assignment](ICML_HANDOFF_PLAN_zh.md). Start H0–H2 only. [ARR analysis](NEXT_STEPS_20261228_zh.md) remains closed.
 
 Private working repository for the experiments added in response to the reviews of the GRSE paper
 (ARR January 2027 resubmission): code, launch scripts, raw outputs (trajectories included) and

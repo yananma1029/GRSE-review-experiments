@@ -1,6 +1,6 @@
 # 交接说明(2026-12-23)
 
-> **当前任务**　[收尾分析工作单](NEXT_STEPS_20261227_zh.md) 只用已有日志分析演化轨迹和结构化失败诊断，CPU 完成后暂停。
+> **当前任务**　[ICML 独立试点工作单](ICML_HANDOFF_PLAN_zh.md)。先做 H0–H2，回传后决定 C1 和 C0+。原 [ARR 分析](NEXT_STEPS_20261228_zh.md) 已收尾。
 >
 > **2026-12-24 进展**　P0-C0 第一步完成：[edit_effectiveness_audit_20261224/STATUS_zh.md](edit_effectiveness_audit_20261224/STATUS_zh.md)（18 个 Qwen LoCoMo 运行的 inventory、candidates、iterations）。
 >
