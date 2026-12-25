@@ -1,6 +1,7 @@
 # GRSE review experiments (private)
 
-> **ICML pilot** — [Handoff-conditioned credit assignment](ICML_HANDOFF_PLAN_zh.md). Start H0–H2 only. [ARR analysis](NEXT_STEPS_20261228_zh.md) remains closed.
+> **Current ARR task** — [Controlled attribution, phase 1](ARR_CONTROL_PHASE1_zh.md). Build pairs, check inputs and export blind review materials. Stop before critic inference.
+> [ICML 独立工作单](ICML_HANDOFF_PLAN_zh.md) 与 [ARR 既有分析](NEXT_STEPS_20261228_zh.md) 保留，本次不自动启动其他任务。
 
 Private working repository for the experiments added in response to the reviews of the GRSE paper
 (ARR January 2027 resubmission): code, launch scripts, raw outputs (trajectories included) and
