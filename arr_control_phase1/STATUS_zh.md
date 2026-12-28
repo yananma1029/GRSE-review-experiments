@@ -69,7 +69,7 @@
 
 ## 盲审表与密钥位置
 
-- 两份盲审表和填写说明（不含密钥）：
+- 两份盲审表和填写说明（不含密钥；说明有中文 `review_instructions_zh.md` 和英文 `review_instructions_en.md` 两版，英文版内容相同，是导出后补加的）：
   - rohpc `grse_p1_bundle/experiments/arr_control_phase1_20261228/review_sheets/`
   - 003a `.../arr_control_phase1_20261228/work_p0a_cf/eval/review/`
 - 映射密钥（**不要给审阅者**），只在 003a：`/media/Datacenter_storage/yanan/grse_p0b_20261222/arr_control_phase1_20261228/work_p0a_cf/eval/review_keys_DO_NOT_SHOW_REVIEWERS/`
