@@ -1,0 +1,103 @@
+{
+ "name": "ARR control phase 1 — P0-A' counterfactual pair construction (eval split), stopped before any critic",
+ "created": "2026-12-28",
+ "work_order": "ARR_CONTROL_PHASE1_zh.md (private repo ec4b47f)",
+ "host": "pxqlam003a",
+ "work_dir": "/media/Datacenter_storage/yanan/grse_p0b_20261222/arr_control_phase1_20261228",
+ "code": {
+  "p0a_cf.py (phase-1 copy, run)": "65da267aac4709c18e11d1d647cf61c6",
+  "p0a_cf.py (2026-12-23 original)": "477163dc4f52c8a4779bcb6e97bad273",
+  "p0a.py (imported helpers: SETTING, HANDOFF_BLOCK, mask_handoff, critic builders; the version used for the dev pairs)": "b17f91c130ebdff7970ef03051874928",
+  "p0b.py (build_trainer, traj io; rollout code unchanged since the v1 sources of 2026-12-22, only repair functions added)": "5fe6473e17886406cf01834310796fa8",
+  "GRPO/, maskills/, scripts/": "copied from grse_p0b_20261222/ (no .py newer than work_p0a/questions.json, 2026-12-22 14:15)",
+  "private repo code dir": "arr_control_phase1/code/"
+ },
+ "model": {
+  "actor": "Qwen/Qwen3.8-27B (HF snapshot 37561816e66b5b9153b1b64c10968c18c1e6f4a0)",
+  "server": "vLLM 0.29.0, port 19880 on pxqlam003a, started 2026-12-22 13:08 (same process as the v1 dev sources), TP=2, max_model_len 65536, enable_thinking=false"
+ },
+ "sampling": {
+  "sources s0-s3": "temperature not set by the client -> model generation_config (temperature 1.0, top_k 20, top_p 0.95)",
+  "source greedy": "eval_temperature 0.0",
+  "Agent-2 re-answer (U)": "decoding of the source: sampled sources as above (82 calls), greedy sources at 0.0 (28 calls). Deviation from the dev build, where greedy sources were re-answered with sampling."
+ },
+ "questions": {
+  "file": "work_p0a/questions.json",
+  "md5": "54c5e23ee7576cd4e678b2b1fdf8b824",
+  "split": "eval",
+  "n": 150,
+  "category": "4 single-hop",
+  "sessions": {
+   "conv-50": 40,
+   "conv-47": 32,
+   "conv-26": 33,
+   "conv-43": 45
+  },
+  "excluded_dev_sessions": [
+   "conv-30",
+   "conv-44"
+  ]
+ },
+ "library": {
+  "file": "work_p0a/conditions.json (C0, version 1)",
+  "md5": "01f9d56dc763b4e001f4f74633f9d985",
+  "skills": {
+   "agent_1": 3,
+   "agent_2": 2
+  },
+  "check": "all 750 source rollouts carry every v1 C0 skill name in both system prompts"
+ },
+ "split_overlap": {
+  "LoCoMo train/val (conv-42, 48 / 41, 49)": 0,
+  "P0-A dev (conv-30, 44)": 0,
+  "ICML pilot (conv-42, 48)": 0,
+  "P0-A v2 eval list": "identical 150 questions; v2 never ran the eval split",
+  "P0-B lc4 eval (100 questions)": "39 of 150 overlap; P0-B evaluated other libraries on them, not used to tune or select this construction",
+  "paper test set": "all 150 are LoCoMo test-split single-hop questions (used for the paper's test scores; not for tuning here)"
+ },
+ "seeds": {
+  "pair selection": 20261224,
+  "source order shuffle": 0,
+  "review sheet A / B shuffle": "20261224+1000+2 / 20261224+2000+2"
+ },
+ "rules": {
+  "qualifying source": "reward >= 0.999 and the handoff carries an annotated evidence line",
+  "pair": "G=4: 2 references + 2 faults from distinct sources; G=2: 1 + 1; fall back to G=2 if fewer than 2 faults; at most one pair per question",
+  "U": "remove every handoff line carrying a gold turn id (empty -> NO_EVIDENCE), sync Agent-2 copy, one re-answer, keep if re-scored < 0.5",
+  "D": "original handoff, Agent-2 answer replaced by U's wrong answer (controlled replacement), re-scored",
+  "retries": "source rollouts: service failures only (none occurred); Agent-2 re-answer: none (no exec errors); no retry on answer content",
+  "stratum (U handoffs of all fault slots)": "empty = blank, NO_EVIDENCE or a placeholder-only line"
+ },
+ "calls": {
+  "team_executions": 750,
+  "agent2_reanswers": 110,
+  "service_failures": 0,
+  "critic_calls": 0
+ },
+ "funnel": {
+  "questions": 150,
+  "lt2_sources": 82,
+  "u_still_correct": 21,
+  "u_no_gold_line_removed": 0,
+  "u_exec_error": 0,
+  "no_fault_left": 12,
+  "pairs_g4": 33,
+  "pairs_g2": 23,
+  "g4_fell_back_to_g2": 4
+ },
+ "cluster_paths": {
+  "source rollouts": "/media/Datacenter_storage/yanan/grse_p0b_20261222/arr_control_phase1_20261228/work_p0a/eval/rollouts/C0/",
+  "pairs, groups, Agent-2 requests": "/media/Datacenter_storage/yanan/grse_p0b_20261222/arr_control_phase1_20261228/work_p0a_cf/eval/",
+  "review sheets": "/media/Datacenter_storage/yanan/grse_p0b_20261222/arr_control_phase1_20261228/work_p0a_cf/eval/review/",
+  "review keys (do not show reviewers)": "/media/Datacenter_storage/yanan/grse_p0b_20261222/arr_control_phase1_20261228/work_p0a_cf/eval/review_keys_DO_NOT_SHOW_REVIEWERS/",
+  "rendered critic prompts": "/media/Datacenter_storage/yanan/grse_p0b_20261222/arr_control_phase1_20261228/work_p0a_cf/eval/rendered_critic_inputs/"
+ },
+ "hashes": {
+  "pairs.json": "031180c8db233e2e7184b5f8a257ef06",
+  "review_sheet_reviewer_A.csv": "f7e91b8939cdad07b88571fa5d6bb791",
+  "review_sheet_reviewer_B.csv": "b0b648a9a529cb7dde7f7fddd52fb15c",
+  "agent2_calls.jsonl": "10aaf586fa960797f8fe9920cd79993d",
+  "audit_hashes.json": "fcd0bdb6ab998715ecd31fc3f8ba9cb7",
+  "render_hashes.json": "fe1ff359d5ccfe15a3809214bde5ffe6"
+ }
+}

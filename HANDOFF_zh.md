@@ -1,6 +1,8 @@
 # 交接说明(2026-12-23)
 
 > **ARR 当前任务**　[结构稿与受控归因第一阶段](ARR_CONTROL_PHASE1_zh.md)。本轮只构造配对、质检和导出盲审包，不调用 critic。
+>
+> **2026-12-28 进展**　第一阶段已执行到盲审包导出并停止：[arr_control_phase1/STATUS_zh.md](arr_control_phase1/STATUS_zh.md)。56 个候选题对（全非空 21 对），critic 调用 0；等两人独立盲审。
 > [ICML 独立工作单](ICML_HANDOFF_PLAN_zh.md) 与 [ARR 既有分析](NEXT_STEPS_20261228_zh.md) 保留，本次不自动启动其他任务。
 >
 > **2026-12-24 进展**　P0-C0 第一步完成：[edit_effectiveness_audit_20261224/STATUS_zh.md](edit_effectiveness_audit_20261224/STATUS_zh.md)（18 个 Qwen LoCoMo 运行的 inventory、candidates、iterations）。

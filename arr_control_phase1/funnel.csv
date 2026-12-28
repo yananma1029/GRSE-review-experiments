@@ -1,0 +1,16 @@
+category,session,G,source_questions,questions_ge2_sources,candidate_pairs,fault_slots,excl_q_lt2_sources,excl_q_no_fault_left,slot_fail_u_still_correct,slot_fail_no_gold_line_removed,slot_fail_exec_error,g4_fell_back_to_g2,pairs_all_empty,pairs_mixed,pairs_all_nonempty,slots_empty_U,slots_nonempty_U,greedy_fault_slots,greedy_reference_slots
+4 single-hop,conv-26,all,33,12,8,15,21,4,4,0,0,0,6,1,1,13,2,4,1
+4 single-hop,conv-26,2,,,1,1,,,,,,,0,0,1,0,1,1,0
+4 single-hop,conv-26,4,,,7,14,,,,,,,6,1,0,13,1,3,1
+4 single-hop,conv-43,all,45,23,20,30,22,3,8,0,0,3,10,1,9,16,14,6,7
+4 single-hop,conv-43,2,,,10,10,,,,,,,5,0,5,5,5,3,1
+4 single-hop,conv-43,4,,,10,20,,,,,,,5,1,4,11,9,3,6
+4 single-hop,conv-47,all,32,17,14,25,15,3,5,0,0,0,5,2,7,11,14,6,6
+4 single-hop,conv-47,2,,,3,3,,,,,,,1,0,2,1,2,1,1
+4 single-hop,conv-47,4,,,11,22,,,,,,,4,2,5,10,12,5,5
+4 single-hop,conv-50,all,40,16,14,19,24,2,4,0,0,1,9,1,4,13,6,4,5
+4 single-hop,conv-50,2,,,9,9,,,,,,,6,0,3,6,3,3,4
+4 single-hop,conv-50,4,,,5,10,,,,,,,3,1,1,7,3,1,1
+4 single-hop,all,all,150,68,56,89,82,12,21,0,0,4,30,5,21,53,36,20,19
+4 single-hop,all,2,,,23,23,,,,,,,12,0,11,12,11,8,6
+4 single-hop,all,4,,,33,66,,,,,,,18,5,10,41,25,12,13

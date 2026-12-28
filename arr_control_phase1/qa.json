@@ -1,0 +1,126 @@
+{
+ "regression_dev_old_outputs": {
+  "expected": {
+   "all_19": {
+    "skill": 3,
+    "diagnosis": 16,
+    "edit": 12
+   },
+   "strict_12": {
+    "skill": 2,
+    "diagnosis": 9,
+    "edit": 5
+   }
+  },
+  "got": {
+   "skill": {
+    "all": 3,
+    "strict": 2
+   },
+   "diagnosis": {
+    "all": 16,
+    "strict": 9
+   },
+   "edit": {
+    "all": 12,
+    "strict": 5
+   }
+  },
+  "other_rows_match_second_review_table": {
+   "rule": {
+    "all": 15,
+    "strict": 12
+   },
+   "grse_single": {
+    "all": 13,
+    "strict": 9
+   },
+   "grse_noids": {
+    "all": 19,
+    "strict": 12
+   },
+   "edit grse_single": {
+    "all": 16,
+    "strict": 10
+   },
+   "maskills_single skill": {
+    "all": 5,
+    "strict": 3
+   }
+  },
+  "dev_audit_ok": true,
+  "dev_render_ok": true
+ },
+ "sources": {
+  "rollouts": 750,
+  "status": {
+   "ok": 750
+  },
+  "qualifying": 282,
+  "qualifying_greedy": 59
+ },
+ "input_diff_whitelist": {
+  "allowed": [
+   ".transitions[0].output",
+   ".transitions[0].action",
+   ".transitions[1].input"
+  ],
+  "paths_outside_whitelist": {},
+  "reference_slots_identical": 89,
+  "errors": []
+ },
+ "masking": {
+  "data_level_identical": "89/89",
+  "rendered_prompt_identical": "56/56",
+  "rendered_unmasked_identical_outside_handoff": "112/112"
+ },
+ "leak_checks": {
+  "forbidden_keys_in_critic_trajectories": {},
+  "gold_turn_list_in_prompt": 0,
+  "session_meta_in_prompt": 0,
+  "token_counts_in_prompt": 0,
+  "task_keys_in_prompt": [
+   "category",
+   "ground_truth",
+   "metadata",
+   "question",
+   "sample_id",
+   "speakers",
+   "task_id",
+   "type"
+  ],
+  "gold_id_left_in_U_handoff": 0,
+  "gold_id_left_after_line_id_strip": 0,
+  "removed_evidence_text_elsewhere_in_U_input": {
+   ".task.session_meta[*].turns[*].text": 92,
+   ".transitions[*].grep_log[*].result": 92,
+   "(none)": 1,
+   ".task.ground_truth": 2,
+   ".task.question": 1,
+   ".transitions[*].input": 1
+  },
+  "removed_evidence_text_in_rendered_U_prompt": "93/93",
+  "note": "task.session_meta (whole conversation) is in the trajectory but the GRSE critic drops it before rendering. The removed evidence text stays in Agent 1's own tool log (grep_log), identical on both sides; one question and two gold answers quote the removed text. Not removed: changing the tool log would alter the design."
+ },
+ "missing_duplicate": {
+  "pairs": 56,
+  "fault_slots": 89,
+  "duplicate_pairs": 0,
+  "group_files_missing": 0
+ },
+ "review_coverage": {
+  "items_per_reviewer": 178,
+  "fault_slots": 89,
+  "sides": 2,
+  "keys_unique": true,
+  "sheets_without": [
+   "gold turn ids",
+   "question/pair ids",
+   "side",
+   "source",
+   "model outputs"
+  ],
+  "status": "pending (no review yet)"
+ },
+ "critic_calls": 0
+}
