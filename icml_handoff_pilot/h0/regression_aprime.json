@@ -1,0 +1,12 @@
+{
+ "U": {
+  "records": 66,
+  "ok": 66
+ },
+ "D": {
+  "records": 66,
+  "ok": 66
+ },
+ "pairs": 19,
+ "use": "regression of the message parser only; D answers are replacement constructions, not natural downstream errors"
+}

@@ -1,0 +1,83 @@
+{
+ "all": {
+  "executions": 1000,
+  "verify_ok": 1000,
+  "verify_fail": {},
+  "earlier_parser_disagrees": 0,
+  "header_differs": 0,
+  "line_ids_outside_m": 0,
+  "reasoner_sees_tool_output": 0,
+  "reasoner_system_prompts_with_line_ids": 1000,
+  "reasoner_skills_with_line_ids": 0,
+  "role_example_id_is_gold_turn": 10,
+  "payload_leaks": 0,
+  "m_empty_rule": 99,
+  "m_cites_gold_turn": 779,
+  "retriever_hit_max_tokens": 1,
+  "reasoner_hit_max_tokens": 0,
+  "by_library": {
+   "locomo-multihop__grse-trained__run1__iter2": {
+    "executions": 250,
+    "m_empty_rule": 30,
+    "reward_zero": 63
+   },
+   "locomo-multihop__maskills-trained__run1__iter2": {
+    "executions": 250,
+    "m_empty_rule": 27,
+    "reward_zero": 51
+   },
+   "locomo-singlehop__grse-trained__run1__iter2": {
+    "executions": 250,
+    "m_empty_rule": 17,
+    "reward_zero": 51
+   },
+   "locomo-singlehop__maskills-trained__run1__iter2": {
+    "executions": 250,
+    "m_empty_rule": 25,
+    "reward_zero": 45
+   }
+  }
+ },
+ "pilot_groups": {
+  "executions": 320,
+  "verify_ok": 320,
+  "verify_fail": {},
+  "earlier_parser_disagrees": 0,
+  "header_differs": 0,
+  "line_ids_outside_m": 0,
+  "reasoner_sees_tool_output": 0,
+  "reasoner_system_prompts_with_line_ids": 320,
+  "reasoner_skills_with_line_ids": 0,
+  "role_example_id_is_gold_turn": 8,
+  "payload_leaks": 0,
+  "m_empty_rule": 34,
+  "m_cites_gold_turn": 255,
+  "retriever_hit_max_tokens": 0,
+  "reasoner_hit_max_tokens": 0,
+  "by_library": {
+   "locomo-multihop__grse-trained__run1__iter2": {
+    "executions": 80,
+    "m_empty_rule": 12,
+    "reward_zero": 18
+   },
+   "locomo-multihop__maskills-trained__run1__iter2": {
+    "executions": 80,
+    "m_empty_rule": 8,
+    "reward_zero": 16
+   },
+   "locomo-singlehop__grse-trained__run1__iter2": {
+    "executions": 80,
+    "m_empty_rule": 7,
+    "reward_zero": 20
+   },
+   "locomo-singlehop__maskills-trained__run1__iter2": {
+    "executions": 80,
+    "m_empty_rule": 7,
+    "reward_zero": 14
+   }
+  },
+  "groups": 80,
+  "groups_with_4_valid": 80,
+  "diagnosis_payload_leaks": {}
+ }
+}

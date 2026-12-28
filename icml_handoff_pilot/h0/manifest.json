@@ -1,0 +1,285 @@
+{
+ "name": "icml_handoff_pilot H0",
+ "created_utc": "2026-12-25T04:33:36+00:00",
+ "code": {
+  "commit": "d7ff9e908890d9eea4cd66ccb65cc729a8e3dd05",
+  "dirty": false,
+  "md5": {
+   "GRSE/critic.py": "b432222b8fe7269401edfce78c8000bc",
+   "GRSE/prompts.py": "8a9c9fa0861010fb2a667e7f68d13b8e",
+   "handoff/__init__.py": "10238ec4cc26dbc823f6d24c4c30eb99",
+   "handoff/data.py": "1cc121a506b1d492ef599ece5042236e",
+   "handoff/message.py": "8fe098a4023d6cfd2180d659714483bb",
+   "handoff/payloads.py": "336f9b6dd02fa87c20cab3dfc848f393",
+   "handoff/rules.py": "ccd81f025ca94672e1302212cbba5905",
+   "handoff/sanitize.py": "e402f7d75270866b324d09e47622fe4a",
+   "icml/h0_build.py": "383244038c1a27c5204dfb075641c521",
+   "maskills/envs/locomo/env.py": "33e2c3567384f60bf051a23d58135bf2"
+  },
+  "python": "3.12.16"
+ },
+ "sources": {
+  "p0b_dir": "GRSE-review-experiments/skill_utility_vs_deletion_effect_20261222",
+  "p0b_manifest_md5": "7bc2db23bdab7b6b0e83deba71a95f1a",
+  "aprime_dir": "GRSE-review-experiments/planted_failure_attribution_20261223/outputs_v3_dev_counterfactual_pairs/dev"
+ },
+ "libraries": {
+  "locomo-multihop__grse-trained__run1__iter2": {
+   "task": "multihop",
+   "method_trained": "grse",
+   "p0b_source_id": "lc1_grse_r1_it2",
+   "p0b_library_hash": "20fd4c2c2524",
+   "n_skills": 3,
+   "skill_files_md5": {
+    "agent_1/role.md": "be48cbb398fba9b606ddc1ebdea23d69",
+    "agent_1/skill_library.json": "acec89404a5e8d341871e009ca31bcb1",
+    "agent_1/skills.md": "06ac43ea5d4ce9b3930568ae0a1e85bb",
+    "agent_2/role.md": "bf59ece6644e1f65a6a77172d651626b",
+    "agent_2/skill_library.json": "59ca228484a81f0a353fdeb2fd22a9fb",
+    "agent_2/skills.md": "f4311275a1e1caf1c97d002f7b77d5fb"
+   },
+   "rollouts_file_md5": "165c925117aa0607558aa0757b8101ca"
+  },
+  "locomo-multihop__maskills-trained__run1__iter2": {
+   "task": "multihop",
+   "method_trained": "maskills",
+   "p0b_source_id": "lc1_mask_r1_it2",
+   "p0b_library_hash": "81c1d128c199",
+   "n_skills": 2,
+   "skill_files_md5": {
+    "agent_1/role.md": "d41d8cd98f00b204e9800998ecf8427e",
+    "agent_1/skill_library.json": "376b7afa1438b438f177386b36ecffa0",
+    "agent_1/skills.md": "863af48a44a3f5567c7387e4e26cc6f9",
+    "agent_2/role.md": "d41d8cd98f00b204e9800998ecf8427e",
+    "agent_2/skill_library.json": "63fa2acb2ea46a922f727262dae6a355",
+    "agent_2/skills.md": "8e198a5b84036de3e6150429144d7394"
+   },
+   "rollouts_file_md5": "63b2b43deeffb83c3d1017b14de7be77"
+  },
+  "locomo-singlehop__grse-trained__run1__iter2": {
+   "task": "singlehop",
+   "method_trained": "grse",
+   "p0b_source_id": "lc4_grse_r1_it2",
+   "p0b_library_hash": "629c20e10c84",
+   "n_skills": 4,
+   "skill_files_md5": {
+    "agent_1/role.md": "be48cbb398fba9b606ddc1ebdea23d69",
+    "agent_1/skill_library.json": "9196612482c696a74957a0f138391660",
+    "agent_1/skills.md": "82f39eb2fe4e0cea14127cf4fdd9ba87",
+    "agent_2/role.md": "bf59ece6644e1f65a6a77172d651626b",
+    "agent_2/skill_library.json": "11bf48b54dca3adf05f54f72e07b2c28",
+    "agent_2/skills.md": "911de1699cba394df52f74ac2ce87dd6"
+   },
+   "rollouts_file_md5": "bb39220399e7d2fc101355d8f151c423"
+  },
+  "locomo-singlehop__maskills-trained__run1__iter2": {
+   "task": "singlehop",
+   "method_trained": "maskills",
+   "p0b_source_id": "lc4_mask_r1_it2",
+   "p0b_library_hash": "7b9269e0c781",
+   "n_skills": 4,
+   "skill_files_md5": {
+    "agent_1/role.md": "d41d8cd98f00b204e9800998ecf8427e",
+    "agent_1/skill_library.json": "20cdce394c71abeafb555bfe59395971",
+    "agent_1/skills.md": "bbfb6ee1c569212beb2a58c4085ee86c",
+    "agent_2/role.md": "d41d8cd98f00b204e9800998ecf8427e",
+    "agent_2/skill_library.json": "5dfc65dced1bf3c2ebc6b324eb597bb0",
+    "agent_2/skills.md": "84230fae3b1d233a4aea8e366babc9d6"
+   },
+   "rollouts_file_md5": "23974d6826f31e192860c912deecadb7"
+  }
+ },
+ "reserved_libraries_not_opened": {
+  "multihop": [
+   "locomo-multihop__grse-trained__run2__iter2",
+   "locomo-multihop__maskills-trained__run2__iter2",
+   "locomo-multihop__grse-trained__run3__iter2",
+   "locomo-multihop__maskills-trained__run3__iter2"
+  ],
+  "singlehop": [
+   "locomo-singlehop__grse-trained__run2__iter2",
+   "locomo-singlehop__maskills-trained__run2__iter2",
+   "locomo-singlehop__grse-trained__run3__iter2",
+   "locomo-singlehop__maskills-trained__run3__iter2"
+  ]
+ },
+ "splits": {
+  "rule": "per task, sort the 50 shared P0-B diagnosis question ids and draw 20 with random.Random(20261226).sample; both libraries of a task use the same ids",
+  "pilot": {
+   "multihop": [
+    "conv-42__qa_0001",
+    "conv-42__qa_0010",
+    "conv-42__qa_0023",
+    "conv-42__qa_0030",
+    "conv-42__qa_0034",
+    "conv-42__qa_0047",
+    "conv-42__qa_0051",
+    "conv-42__qa_0059",
+    "conv-42__qa_0070",
+    "conv-42__qa_0071",
+    "conv-42__qa_0074",
+    "conv-42__qa_0076",
+    "conv-42__qa_0078",
+    "conv-42__qa_0080",
+    "conv-48__qa_0008",
+    "conv-48__qa_0013",
+    "conv-48__qa_0014",
+    "conv-48__qa_0079",
+    "conv-48__qa_0084",
+    "conv-48__qa_0087"
+   ],
+   "singlehop": [
+    "conv-42__qa_0089",
+    "conv-42__qa_0095",
+    "conv-42__qa_0099",
+    "conv-42__qa_0111",
+    "conv-42__qa_0112",
+    "conv-42__qa_0116",
+    "conv-42__qa_0128",
+    "conv-42__qa_0146",
+    "conv-42__qa_0186",
+    "conv-42__qa_0197",
+    "conv-48__qa_0063",
+    "conv-48__qa_0064",
+    "conv-48__qa_0074",
+    "conv-48__qa_0090",
+    "conv-48__qa_0106",
+    "conv-48__qa_0117",
+    "conv-48__qa_0119",
+    "conv-48__qa_0131",
+    "conv-48__qa_0160",
+    "conv-48__qa_0185"
+   ]
+  },
+  "development": {
+   "multihop": [
+    "conv-42__qa_0005",
+    "conv-42__qa_0011",
+    "conv-42__qa_0027",
+    "conv-42__qa_0042",
+    "conv-42__qa_0046",
+    "conv-42__qa_0049",
+    "conv-42__qa_0050",
+    "conv-42__qa_0052",
+    "conv-42__qa_0053",
+    "conv-42__qa_0055",
+    "conv-42__qa_0056",
+    "conv-42__qa_0058",
+    "conv-42__qa_0061",
+    "conv-42__qa_0063",
+    "conv-42__qa_0067",
+    "conv-42__qa_0069",
+    "conv-42__qa_0081",
+    "conv-48__qa_0001",
+    "conv-48__qa_0006",
+    "conv-48__qa_0019",
+    "conv-48__qa_0024",
+    "conv-48__qa_0041",
+    "conv-48__qa_0073",
+    "conv-48__qa_0077",
+    "conv-48__qa_0080",
+    "conv-48__qa_0082",
+    "conv-48__qa_0083",
+    "conv-48__qa_0085",
+    "conv-48__qa_0086",
+    "conv-48__qa_0088"
+   ],
+   "singlehop": [
+    "conv-42__qa_0090",
+    "conv-42__qa_0097",
+    "conv-42__qa_0106",
+    "conv-42__qa_0113",
+    "conv-42__qa_0114",
+    "conv-42__qa_0118",
+    "conv-42__qa_0126",
+    "conv-42__qa_0129",
+    "conv-42__qa_0130",
+    "conv-42__qa_0132",
+    "conv-42__qa_0136",
+    "conv-42__qa_0143",
+    "conv-42__qa_0147",
+    "conv-42__qa_0156",
+    "conv-42__qa_0169",
+    "conv-42__qa_0175",
+    "conv-48__qa_0094",
+    "conv-48__qa_0095",
+    "conv-48__qa_0101",
+    "conv-48__qa_0123",
+    "conv-48__qa_0126",
+    "conv-48__qa_0127",
+    "conv-48__qa_0129",
+    "conv-48__qa_0130",
+    "conv-48__qa_0140",
+    "conv-48__qa_0149",
+    "conv-48__qa_0155",
+    "conv-48__qa_0172",
+    "conv-48__qa_0178",
+    "conv-48__qa_0188"
+   ]
+  },
+  "development_use": "prompt debugging and thresholds only",
+  "locked_evaluation": "reserved libraries (runs 2 and 3, iteration 2) and their questions; results on the pilot set are exploratory"
+ },
+ "units": {
+  "groups": 80,
+  "executions_per_group": [
+   "s0",
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "greedy_execution": "kept for reference, not part of any group"
+ },
+ "exclusions": {
+  "rule": "an execution is excluded if the reasoner did not receive exactly the retriever's output (handoff/message.py verify_message); a group needs all four sampled executions",
+  "excluded_groups": []
+ },
+ "visibility": {
+  "diagnosis_stage": "handoff/sanitize.py level 'diagnosis': executions and team score; no gold answer, no task.evidence, no metadata labels; the same for every compared critic",
+  "h_judge": "question, reasoner input with m cut out, m; no answer, other rollouts, tool log, outcome",
+  "b_judge": "question, reasoner system prompt, full reasoner input, reasoner output; no outcome",
+  "gold_answer_and_evidence": "offline construction and scoring only",
+  "kept": "line ids the retriever wrote inside m (they reached the reasoner)"
+ },
+ "models": {
+  "actor": "Qwen/Qwen3.8-27B (both agents), as in the P0-B run configs",
+  "critic_and_judges": "Qwen/Qwen3.8-27B",
+  "serving": "vLLM; version not recorded in the P0-B outputs",
+  "saved_executions_decoding": "s0-s3 sampled with the config temperature (null: server default); greedy at temperature 0. Not stored per record.",
+  "new_calls_decoding": "critic and judges: temperature 0, JSON mode; H2 reasoner re-runs: greedy, one repeat of the original message to measure server variation"
+ },
+ "call_caps": {
+  "H1": {
+   "group_critics_per_method": 80,
+   "per_execution_h": 320,
+   "per_execution_b": 320,
+   "independent_per_execution_critic": 320,
+   "format_repair_retries_per_call": 1
+  },
+  "H2": {
+   "selective_replay_reasoner_runs_max": 200,
+   "random_replay_reasoner_runs_max": 200,
+   "calibration_questions_first": 10,
+   "per_library_questions_max": 10,
+   "triggered_max": 8,
+   "untriggered_audit": 2
+  }
+ },
+ "regression_only": {
+  "aprime_pairs": 19,
+  "note": "the 19 A' pairs test the parser and the empty-handoff baseline only; never pilot data"
+ },
+ "difference_from_p0b_scoring": "P0-B critics saw task.ground_truth and task.evidence; all H1 calls use the sanitized inputs, so P0-B credits are not comparable with H1 outputs",
+ "snapshots_for_review": [
+  "locomo-multihop__grse-trained__run1__iter2/conv-42__qa_0005/s0",
+  "locomo-multihop__maskills-trained__run1__iter2/conv-42__qa_0011/s0",
+  "locomo-multihop__grse-trained__run1__iter2/conv-42__qa_0027/s0",
+  "locomo-multihop__maskills-trained__run1__iter2/conv-42__qa_0042/s0",
+  "locomo-multihop__grse-trained__run1__iter2/conv-42__qa_0046/s0",
+  "locomo-singlehop__grse-trained__run1__iter2/conv-42__qa_0090/s0",
+  "locomo-singlehop__maskills-trained__run1__iter2/conv-42__qa_0097/s0",
+  "locomo-singlehop__grse-trained__run1__iter2/conv-42__qa_0106/s0",
+  "locomo-singlehop__maskills-trained__run1__iter2/conv-42__qa_0113/s0",
+  "locomo-singlehop__grse-trained__run1__iter2/conv-42__qa_0114/s0"
+ ]
+}
