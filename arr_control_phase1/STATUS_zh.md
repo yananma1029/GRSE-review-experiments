@@ -67,14 +67,14 @@
 
 - `filled/`：审阅者交回的表，A 表第二页 `after_agreement` 记录分歧与共识。
 - `filled_raw_archive_20261230/`：只读存档，含原始两表和共识后的 A 表，附 MD5SUMS。
-- `adjudicated_20261230/`：原始与共识 CSV、两套标准的 strict JSON、对齐与生成脚本，附 MD5SUMS。
+- `credit_assignment_20261230/`：本次归因实验的全部结果，见其中 README。`1_human_gt/` 为原始与共识 CSV、两套标准的 strict JSON、对齐与生成脚本；`2_critic_with_gold/`、`3_critic_no_gold/` 为两轮 critic 的原始输出与统计；`4_per_fault_agreement/` 为逐故障一致率。附 MD5SUMS。
 
 ## critic 对比结果（2026-12-30）
 
 作者批准后在 003a 运行，56 个题对全部跑，再按两套严格集统计。合格标准和命中规则都在运行前确定（见上一节，提交 ed5c923）。
 
 - 运行：`phase2_critics.bash`，Qwen3.8-27B，003a 已有的 vLLM 服务（端口 19880），8 种 critic 设置共 840 个任务，0 个失败，补跑 0 个。日志 `logs/phase2_critics_003a_19880.out`，原始输出 `work_p0a_cf/eval/critics_clean/`（003a）。
-- 统计：[critic_report.py](code/critic_report.py)，结果 JSON 在 rohpc `critics_20261230/`。
+- 统计：[critic_report.py](code/critic_report.py)，结果在 rohpc `credit_assignment_20261230/2_critic_with_gold/`。
 
 ### 命中题对数
 
