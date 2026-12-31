@@ -1,0 +1,146 @@
+{
+ "grse": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 120,
+   "agreement": 0.71,
+   "kappa": 0.559
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 41,
+   "agreement": 0.745,
+   "kappa": 0.617
+  },
+  "confusion": {
+   "agent_1": {
+    "unmatched": 6,
+    "agent_1": 42,
+    "both": 6,
+    "no_output": 1
+   },
+   "agent_2": {
+    "agent_2": 73,
+    "unmatched": 9
+   },
+   "both": {
+    "unmatched": 5,
+    "agent_1": 21,
+    "both": 5,
+    "no_output": 1
+   },
+   "unclear": {
+    "unmatched": 1,
+    "agent_1": 2,
+    "agent_2": 4,
+    "both": 2
+   }
+  }
+ },
+ "grse (action none dropped)": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 107,
+   "agreement": 0.633,
+   "kappa": 0.466
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 37,
+   "agreement": 0.673,
+   "kappa": 0.517
+  },
+  "confusion": {
+   "agent_1": {
+    "unmatched": 6,
+    "agent_1": 44,
+    "both": 4,
+    "no_output": 1
+   },
+   "agent_2": {
+    "agent_2": 61,
+    "unmatched": 21
+   },
+   "both": {
+    "unmatched": 5,
+    "agent_1": 24,
+    "both": 2,
+    "no_output": 1
+   },
+   "unclear": {
+    "unmatched": 2,
+    "agent_1": 1,
+    "agent_2": 4,
+    "both": 2
+   }
+  }
+ },
+ "grse_single": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 122,
+   "agreement": 0.722,
+   "kappa": 0.548
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 31,
+   "agreement": 0.564,
+   "kappa": 0.306
+  },
+  "confusion": {
+   "agent_1": {
+    "both": 20,
+    "agent_1": 33,
+    "agent_2": 2
+   },
+   "agent_2": {
+    "agent_2": 82
+   },
+   "both": {
+    "agent_1": 24,
+    "both": 7,
+    "agent_2": 1
+   },
+   "unclear": {
+    "agent_2": 6,
+    "agent_1": 3
+   }
+  }
+ },
+ "grse_single (action none dropped)": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 121,
+   "agreement": 0.716,
+   "kappa": 0.551
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 35,
+   "agreement": 0.636,
+   "kappa": 0.422
+  },
+  "confusion": {
+   "agent_1": {
+    "agent_1": 44,
+    "both": 9,
+    "agent_2": 2
+   },
+   "agent_2": {
+    "agent_2": 73,
+    "unmatched": 9
+   },
+   "both": {
+    "agent_1": 26,
+    "both": 4,
+    "agent_2": 1,
+    "unmatched": 1
+   },
+   "unclear": {
+    "agent_2": 6,
+    "agent_1": 3
+   }
+  }
+ }
+}

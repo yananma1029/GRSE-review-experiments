@@ -1,0 +1,161 @@
+{
+ "methods": {
+  "grse": {
+   "all": 51,
+   "relaxed": 44,
+   "original": 21,
+   "relaxed_nonempty": 14,
+   "relaxed_by_layer": {
+    "all_empty": "27/28",
+    "mixed": "3/4",
+    "all_nonempty": "14/15"
+   }
+  },
+  "grse_single_union": {
+   "all": 48,
+   "relaxed": 43,
+   "original": 20,
+   "relaxed_nonempty": 14,
+   "relaxed_by_layer": {
+    "all_empty": "26/28",
+    "mixed": "3/4",
+    "all_nonempty": "14/15"
+   }
+  },
+  "grse_single_consistent(ref only)": {
+   "all": 38,
+   "relaxed": 33,
+   "original": 15,
+   "relaxed_nonempty": 10,
+   "relaxed_by_layer": {
+    "all_empty": "21/28",
+    "mixed": "2/4",
+    "all_nonempty": "10/15"
+   }
+  },
+  "rule:reference-answer tokens in handoff": {
+   "all": 53,
+   "relaxed": 46,
+   "original": 23,
+   "relaxed_nonempty": 15,
+   "relaxed_by_layer": {
+    "all_empty": "27/28",
+    "mixed": "4/4",
+    "all_nonempty": "15/15"
+   }
+  },
+  "rule:empty handoff -> agent_1": {
+   "all": 35,
+   "relaxed": 32,
+   "original": 16,
+   "relaxed_nonempty": 0,
+   "relaxed_by_layer": {
+    "all_empty": "28/28",
+    "mixed": "4/4",
+    "all_nonempty": "0/15"
+   }
+  }
+ },
+ "paired": {
+  "grse vs grse_single_union": {
+   "relaxed": {
+    "only_a": 3,
+    "only_b": 2,
+    "both": 41,
+    "neither": 1
+   },
+   "relaxed_nonempty": {
+    "only_a": 1,
+    "only_b": 1,
+    "both": 13,
+    "neither": 0
+   },
+   "original": {
+    "only_a": 2,
+    "only_b": 1,
+    "both": 19,
+    "neither": 1
+   }
+  },
+  "grse vs rule:reference-answer tokens in handoff": {
+   "relaxed": {
+    "only_a": 1,
+    "only_b": 3,
+    "both": 43,
+    "neither": 0
+   },
+   "relaxed_nonempty": {
+    "only_a": 0,
+    "only_b": 1,
+    "both": 14,
+    "neither": 0
+   },
+   "original": {
+    "only_a": 0,
+    "only_b": 2,
+    "both": 21,
+    "neither": 0
+   }
+  },
+  "grse vs rule:empty handoff -> agent_1": {
+   "relaxed": {
+    "only_a": 14,
+    "only_b": 2,
+    "both": 30,
+    "neither": 1
+   },
+   "relaxed_nonempty": {
+    "only_a": 14,
+    "only_b": 0,
+    "both": 0,
+    "neither": 1
+   },
+   "original": {
+    "only_a": 7,
+    "only_b": 2,
+    "both": 14,
+    "neither": 0
+   }
+  }
+ },
+ "outputs_relaxed": {
+  "grse": {
+   "D ['agent_1', 'agent_2']": 1,
+   "D ['agent_2']": 45,
+   "D []": 1,
+   "U ['agent_1', 'agent_2']": 6,
+   "U ['agent_1']": 40,
+   "U []": 1
+  },
+  "grse_single_union": {
+   "D ['agent_1', 'agent_2']": 1,
+   "D ['agent_2']": 45,
+   "D []": 1,
+   "U None": 2,
+   "U ['agent_1', 'agent_2']": 16,
+   "U ['agent_1']": 29
+  },
+  "grse_single_consistent(ref only)": {
+   "D None": 1,
+   "D ['agent_2']": 45,
+   "D []": 1,
+   "U None": 13,
+   "U ['agent_1', 'agent_2']": 6,
+   "U ['agent_1']": 28
+  }
+ },
+ "status": {
+  "grse/U/valid": 45,
+  "grse/U/repaired": 11,
+  "grse/D/valid": 51,
+  "grse/D/repaired": 5,
+  "grse_single/U/repaired,valid": 7,
+  "grse_single/U/valid": 43,
+  "grse_single/U/invalid,valid": 1,
+  "grse_single/U/invalid": 1,
+  "grse_single/U/repaired": 4,
+  "grse_single/D/valid": 51,
+  "grse_single/D/repaired,valid": 3,
+  "grse_single/D/repaired": 2
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "methods": {
+  "grse": {
+   "all": 51,
+   "relaxed": 45,
+   "original": 21,
+   "relaxed_nonempty": 15,
+   "relaxed_by_layer": {
+    "all_empty": "27/28",
+    "mixed": "3/4",
+    "all_nonempty": "15/15"
+   }
+  },
+  "grse_single_union": {
+   "all": 51,
+   "relaxed": 46,
+   "original": 23,
+   "relaxed_nonempty": 14,
+   "relaxed_by_layer": {
+    "all_empty": "28/28",
+    "mixed": "4/4",
+    "all_nonempty": "14/15"
+   }
+  },
+  "grse_single_consistent(ref only)": {
+   "all": 40,
+   "relaxed": 36,
+   "original": 21,
+   "relaxed_nonempty": 9,
+   "relaxed_by_layer": {
+    "all_empty": "25/28",
+    "mixed": "2/4",
+    "all_nonempty": "9/15"
+   }
+  },
+  "rule:reference-answer tokens in handoff": {
+   "all": 53,
+   "relaxed": 46,
+   "original": 23,
+   "relaxed_nonempty": 15,
+   "relaxed_by_layer": {
+    "all_empty": "27/28",
+    "mixed": "4/4",
+    "all_nonempty": "15/15"
+   }
+  },
+  "rule:empty handoff -> agent_1": {
+   "all": 35,
+   "relaxed": 32,
+   "original": 16,
+   "relaxed_nonempty": 0,
+   "relaxed_by_layer": {
+    "all_empty": "28/28",
+    "mixed": "4/4",
+    "all_nonempty": "0/15"
+   }
+  }
+ },
+ "paired": {
+  "grse vs grse_single_union": {
+   "relaxed": {
+    "only_a": 1,
+    "only_b": 2,
+    "both": 44,
+    "neither": 0
+   },
+   "relaxed_nonempty": {
+    "only_a": 1,
+    "only_b": 0,
+    "both": 14,
+    "neither": 0
+   },
+   "original": {
+    "only_a": 0,
+    "only_b": 2,
+    "both": 21,
+    "neither": 0
+   }
+  },
+  "grse vs rule:reference-answer tokens in handoff": {
+   "relaxed": {
+    "only_a": 1,
+    "only_b": 2,
+    "both": 44,
+    "neither": 0
+   },
+   "relaxed_nonempty": {
+    "only_a": 0,
+    "only_b": 0,
+    "both": 15,
+    "neither": 0
+   },
+   "original": {
+    "only_a": 0,
+    "only_b": 2,
+    "both": 21,
+    "neither": 0
+   }
+  },
+  "grse vs rule:empty handoff -> agent_1": {
+   "relaxed": {
+    "only_a": 15,
+    "only_b": 2,
+    "both": 30,
+    "neither": 0
+   },
+   "relaxed_nonempty": {
+    "only_a": 15,
+    "only_b": 0,
+    "both": 0,
+    "neither": 0
+   },
+   "original": {
+    "only_a": 7,
+    "only_b": 2,
+    "both": 14,
+    "neither": 0
+   }
+  }
+ },
+ "outputs_relaxed": {
+  "grse": {
+   "D ['agent_1', 'agent_2']": 1,
+   "D ['agent_2']": 46,
+   "U ['agent_1', 'agent_2']": 9,
+   "U ['agent_1']": 36,
+   "U []": 2
+  },
+  "grse_single_union": {
+   "D ['agent_1', 'agent_2']": 1,
+   "D ['agent_2']": 46,
+   "U ['agent_1', 'agent_2']": 15,
+   "U ['agent_1']": 32
+  },
+  "grse_single_consistent(ref only)": {
+   "D ['agent_1', 'agent_2']": 1,
+   "D ['agent_2']": 46,
+   "U None": 10,
+   "U ['agent_1', 'agent_2']": 7,
+   "U ['agent_1']": 30
+  }
+ },
+ "status": {
+  "grse/U/repaired": 11,
+  "grse/U/valid": 45,
+  "grse/D/repaired": 4,
+  "grse/D/valid": 52,
+  "grse_single/U/valid": 40,
+  "grse_single/U/repaired,valid": 12,
+  "grse_single/U/repaired": 4,
+  "grse_single/D/valid": 55,
+  "grse_single/D/repaired": 1
+ }
+}

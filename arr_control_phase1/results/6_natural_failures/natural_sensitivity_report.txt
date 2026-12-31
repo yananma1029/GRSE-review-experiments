@@ -1,0 +1,8 @@
+== new critic
+  (a) located on labelled rollout: n 32 strict 20 (0.625, 0.379) root 30 (0.938, 0.765)
+  (b) group fallback: n 66 strict 35 (0.53, 0.287) root 52 (0.788, 0.443)
+     confusion {'agent_1': {'agent_1': 22, 'agent_2': 2, 'no_diagnosis': 2, 'both': 4, 'no_output': 1}, 'agent_2': {'no_output': 2, 'agent_2': 7, 'agent_1': 1}, 'both': {'agent_2': 3, 'no_diagnosis': 3, 'agent_1': 13, 'both': 6}}
+== old critic
+  (a) located on labelled rollout: n 35 strict 26 (0.743, 0.602) root 32 (0.914, 0.746)
+  (b) group fallback: n 66 strict 39 (0.591, 0.394) root 52 (0.788, 0.476)
+     confusion {'agent_1': {'agent_1': 21, 'agent_2': 3, 'no_diagnosis': 3, 'both': 4}, 'agent_2': {'agent_2': 9, 'agent_1': 1}, 'both': {'both': 9, 'agent_1': 9, 'no_diagnosis': 6, 'agent_2': 1}}

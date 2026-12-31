@@ -1,0 +1,138 @@
+{
+ "grse": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 126,
+   "agreement": 0.746,
+   "kappa": 0.608
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 35,
+   "agreement": 0.636,
+   "kappa": 0.472
+  },
+  "confusion": {
+   "agent_1": {
+    "agent_1": 46,
+    "unmatched": 5,
+    "both": 4
+   },
+   "agent_2": {
+    "unmatched": 8,
+    "agent_2": 74
+   },
+   "both": {
+    "unmatched": 6,
+    "agent_1": 19,
+    "agent_2": 1,
+    "both": 6
+   },
+   "unclear": {
+    "agent_2": 6,
+    "agent_1": 3
+   }
+  }
+ },
+ "grse (action none dropped)": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 107,
+   "agreement": 0.633,
+   "kappa": 0.469
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 33,
+   "agreement": 0.6,
+   "kappa": 0.439
+  },
+  "confusion": {
+   "agent_1": {
+    "agent_1": 42,
+    "unmatched": 10,
+    "both": 3
+   },
+   "agent_2": {
+    "unmatched": 20,
+    "agent_2": 62
+   },
+   "both": {
+    "unmatched": 7,
+    "agent_1": 21,
+    "agent_2": 1,
+    "both": 3
+   },
+   "unclear": {
+    "agent_2": 5,
+    "agent_1": 3,
+    "unmatched": 1
+   }
+  }
+ },
+ "grse_single": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 129,
+   "agreement": 0.763,
+   "kappa": 0.618
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 40,
+   "agreement": 0.727,
+   "kappa": 0.564
+  },
+  "confusion": {
+   "agent_1": {
+    "both": 17,
+    "agent_1": 38
+   },
+   "agent_2": {
+    "agent_2": 82
+   },
+   "both": {
+    "agent_1": 22,
+    "both": 9,
+    "unmatched": 1
+   },
+   "unclear": {
+    "agent_2": 8,
+    "agent_1": 1
+   }
+  }
+ },
+ "grse_single (action none dropped)": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 123,
+   "agreement": 0.728,
+   "kappa": 0.574
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 38,
+   "agreement": 0.691,
+   "kappa": 0.524
+  },
+  "confusion": {
+   "agent_1": {
+    "both": 9,
+    "agent_1": 46
+   },
+   "agent_2": {
+    "agent_2": 72,
+    "unmatched": 10
+   },
+   "both": {
+    "agent_1": 26,
+    "both": 5,
+    "unmatched": 1
+   },
+   "unclear": {
+    "agent_2": 8,
+    "agent_1": 1
+   }
+  }
+ }
+}

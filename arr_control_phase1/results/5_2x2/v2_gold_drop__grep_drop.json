@@ -1,0 +1,151 @@
+{
+ "grse": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 118,
+   "agreement": 0.698,
+   "kappa": 0.526
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 40,
+   "agreement": 0.727,
+   "kappa": 0.576
+  },
+  "confusion": {
+   "agent_1": {
+    "unmatched": 7,
+    "both": 7,
+    "agent_1": 40,
+    "agent_2": 1
+   },
+   "agent_2": {
+    "agent_2": 76,
+    "agent_1": 1,
+    "unmatched": 5
+   },
+   "both": {
+    "unmatched": 3,
+    "agent_1": 26,
+    "both": 2,
+    "agent_2": 1
+   },
+   "unclear": {
+    "unmatched": 1,
+    "agent_1": 4,
+    "agent_2": 4
+   }
+  }
+ },
+ "grse (action none dropped)": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 105,
+   "agreement": 0.621,
+   "kappa": 0.447
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 38,
+   "agreement": 0.691,
+   "kappa": 0.537
+  },
+  "confusion": {
+   "agent_1": {
+    "unmatched": 10,
+    "both": 3,
+    "agent_1": 42
+   },
+   "agent_2": {
+    "unmatched": 19,
+    "agent_2": 62,
+    "agent_1": 1
+   },
+   "both": {
+    "unmatched": 5,
+    "agent_1": 26,
+    "both": 1
+   },
+   "unclear": {
+    "unmatched": 3,
+    "agent_1": 4,
+    "agent_2": 2
+   }
+  }
+ },
+ "grse_single": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 122,
+   "agreement": 0.722,
+   "kappa": 0.55
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 34,
+   "agreement": 0.618,
+   "kappa": 0.406
+  },
+  "confusion": {
+   "agent_1": {
+    "agent_1": 38,
+    "both": 13,
+    "unmatched": 3,
+    "agent_2": 1
+   },
+   "agent_2": {
+    "agent_2": 81,
+    "both": 1
+   },
+   "both": {
+    "agent_1": 27,
+    "both": 3,
+    "agent_2": 1,
+    "unmatched": 1
+   },
+   "unclear": {
+    "unmatched": 2,
+    "agent_2": 5,
+    "agent_1": 2
+   }
+  }
+ },
+ "grse_single (action none dropped)": {
+  "human agent_1/agent_2/both": {
+   "n": 169,
+   "agree": 109,
+   "agreement": 0.645,
+   "kappa": 0.461
+  },
+  "  of which all_nonempty": {
+   "n": 55,
+   "agree": 29,
+   "agreement": 0.527,
+   "kappa": 0.318
+  },
+  "confusion": {
+   "agent_1": {
+    "agent_1": 40,
+    "both": 10,
+    "unmatched": 3,
+    "agent_2": 2
+   },
+   "agent_2": {
+    "agent_2": 66,
+    "unmatched": 15,
+    "both": 1
+   },
+   "both": {
+    "agent_1": 26,
+    "both": 3,
+    "agent_2": 1,
+    "unmatched": 2
+   },
+   "unclear": {
+    "unmatched": 3,
+    "agent_2": 4,
+    "agent_1": 2
+   }
+  }
+ }
+}

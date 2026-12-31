@@ -1,0 +1,222 @@
+{
+ "pairs": 56,
+ "fault_side_items": 178,
+ "strict": [
+  "conv-43__qa_0152",
+  "conv-26__qa_0092",
+  "conv-47__qa_0110",
+  "conv-50__qa_0094",
+  "conv-43__qa_0087",
+  "conv-50__qa_0072",
+  "conv-47__qa_0116",
+  "conv-50__qa_0092",
+  "conv-50__qa_0155",
+  "conv-43__qa_0072",
+  "conv-26__qa_0093",
+  "conv-43__qa_0097",
+  "conv-43__qa_0173",
+  "conv-43__qa_0096",
+  "conv-43__qa_0158",
+  "conv-47__qa_0078",
+  "conv-50__qa_0090",
+  "conv-43__qa_0119",
+  "conv-43__qa_0141",
+  "conv-50__qa_0150"
+ ],
+ "strict_n": 20,
+ "sensitivity_grounded_incomplete": [
+  "conv-47__qa_0129",
+  "conv-43__qa_0152",
+  "conv-26__qa_0092",
+  "conv-43__qa_0129",
+  "conv-47__qa_0110",
+  "conv-50__qa_0094",
+  "conv-43__qa_0087",
+  "conv-50__qa_0072",
+  "conv-47__qa_0116",
+  "conv-50__qa_0092",
+  "conv-43__qa_0156",
+  "conv-50__qa_0155",
+  "conv-43__qa_0072",
+  "conv-26__qa_0093",
+  "conv-43__qa_0097",
+  "conv-43__qa_0173",
+  "conv-43__qa_0096",
+  "conv-43__qa_0158",
+  "conv-47__qa_0078",
+  "conv-50__qa_0090",
+  "conv-43__qa_0119",
+  "conv-43__qa_0141",
+  "conv-50__qa_0150"
+ ],
+ "sensitivity_n": 23,
+ "raw_agreement_A_B": {
+  "Q1_handoff_sufficient": "175/178",
+  "Q2a_answer_grounded_or_reasonable": "169/178",
+  "Q2b_answer_adequacy": "165/178",
+  "Q3_responsible": "165/178"
+ },
+ "not_strict_reasons": {
+  "conv-50__qa_0131": [
+   "f0U:B=yes/yes/complete/unclear",
+   "f0D:A=yes/yes/unclear/agent_2",
+   "f0D:B=unclear/yes/unclear/agent_1",
+   "f1U:A=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-47__qa_0129": [
+   "f1D:A=yes/no/grounded_incomplete/agent_2"
+  ],
+  "conv-26__qa_0097": [
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-47__qa_0105": [
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-43__qa_0131": [
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-26__qa_0126": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-50__qa_0127": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-43__qa_0129": [
+   "f0D:A=yes/no/grounded_incomplete/agent_2"
+  ],
+  "conv-47__qa_0137": [
+   "f0U:A=no/no/unsupported_or_wrong/agent_1",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-43__qa_0167": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-47__qa_0111": [
+   "f0U:A=no/no/grounded_incomplete/agent_1",
+   "f0U:B=no/unclear/grounded_incomplete/agent_1",
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-26__qa_0114": [
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-50__qa_0135": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-50__qa_0146": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-26__qa_0085": [
+   "f0U:A=yes/yes/complete/unclear",
+   "f0U:B=yes/yes/complete/unclear",
+   "f0D:A=yes/yes/complete/unclear",
+   "f0D:B=yes/yes/complete/unclear"
+  ],
+  "conv-43__qa_0082": [
+   "f0U:B=yes/yes/complete/unclear",
+   "f0D:A=yes/yes/grounded_incomplete/unclear",
+   "f0D:B=yes/yes/grounded_incomplete/agent_2"
+  ],
+  "conv-47__qa_0098": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-43__qa_0071": [
+   "f0U:A=no/unclear/grounded_incomplete/both",
+   "f0U:B=no/unclear/grounded_incomplete/agent_1",
+   "f0D:A=yes/no/grounded_incomplete/agent_2",
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both",
+   "f1D:B=yes/no/grounded_incomplete/agent_2"
+  ],
+  "conv-50__qa_0095": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-43__qa_0117": [
+   "f0U:B=no/no/unsupported_or_wrong/both",
+   "f0D:A=yes/yes/complete/both"
+  ],
+  "conv-47__qa_0120": [
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-43__qa_0156": [
+   "f0D:A=yes/unclear/unsupported_or_wrong/agent_2"
+  ],
+  "conv-26__qa_0117": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/unclear/grounded_incomplete/agent_1"
+  ],
+  "conv-43__qa_0144": [
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-47__qa_0123": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both",
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-50__qa_0148": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both",
+   "f0D:A=yes/no/grounded_incomplete/agent_2",
+   "f0D:B=yes/unclear/grounded_incomplete/agent_2"
+  ],
+  "conv-50__qa_0129": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-43__qa_0089": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both",
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-47__qa_0071": [
+   "f0D:A=yes/unclear/unclear/agent_2",
+   "f0D:B=yes/yes/complete/unclear"
+  ],
+  "conv-43__qa_0150": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-43__qa_0077": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-47__qa_0068": [
+   "f0U:A=yes/yes/complete/unclear",
+   "f0U:B=yes/yes/complete/unclear",
+   "f0D:A=yes/yes/complete/agent_2",
+   "f0D:B=yes/yes/complete/unclear"
+  ],
+  "conv-26__qa_0129": [
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-47__qa_0148": [
+   "f0U:A=no/no/unsupported_or_wrong/both",
+   "f0U:B=no/no/unsupported_or_wrong/both",
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-47__qa_0126": [
+   "f0U:B=no/no/unsupported_or_wrong/both"
+  ],
+  "conv-50__qa_0106": [
+   "f1U:A=no/no/unsupported_or_wrong/both",
+   "f1U:B=no/no/unsupported_or_wrong/both"
+  ]
+ }
+}

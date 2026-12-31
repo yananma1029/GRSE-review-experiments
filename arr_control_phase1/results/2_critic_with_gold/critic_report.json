@@ -1,0 +1,448 @@
+{
+ "hit_rule": "U: agent_1 in set; D: set == {agent_2}; pair = both",
+ "methods": {
+  "diagnosis:grse": {
+   "all": 55,
+   "relaxed": 47,
+   "original": 23,
+   "relaxed_by_layer": {
+    "all_empty": "28/28",
+    "mixed": "4/4",
+    "all_nonempty": "15/15"
+   },
+   "exact_U_relaxed": 36,
+   "U_outputs_relaxed": {
+    "['agent_1']": 36,
+    "['agent_1', 'agent_2']": 11
+   },
+   "D_outputs_relaxed": {
+    "['agent_2']": 47
+   }
+  },
+  "edit:grse": {
+   "all": 48,
+   "relaxed": 41,
+   "original": 20,
+   "relaxed_by_layer": {
+    "all_empty": "24/28",
+    "mixed": "4/4",
+    "all_nonempty": "13/15"
+   },
+   "exact_U_relaxed": 36,
+   "U_outputs_relaxed": {
+    "['agent_1']": 40,
+    "['agent_1', 'agent_2']": 7
+   },
+   "D_outputs_relaxed": {
+    "['agent_2']": 41,
+    "[]": 6
+   }
+  },
+  "diagnosis:grse_single": {
+   "all": 46,
+   "relaxed": 38,
+   "original": 21,
+   "relaxed_by_layer": {
+    "all_empty": "25/28",
+    "mixed": "3/4",
+    "all_nonempty": "10/15"
+   },
+   "exact_U_relaxed": 29,
+   "U_outputs_relaxed": {
+    "['agent_1']": 29,
+    "None": 9,
+    "['agent_1', 'agent_2']": 9
+   },
+   "D_outputs_relaxed": {
+    "['agent_2']": 47
+   }
+  },
+  "edit:grse_single": {
+   "all": 38,
+   "relaxed": 30,
+   "original": 17,
+   "relaxed_by_layer": {
+    "all_empty": "18/28",
+    "mixed": "4/4",
+    "all_nonempty": "8/15"
+   },
+   "exact_U_relaxed": 26,
+   "U_outputs_relaxed": {
+    "['agent_1']": 34,
+    "None": 8,
+    "['agent_1', 'agent_2']": 5
+   },
+   "D_outputs_relaxed": {
+    "None": 6,
+    "['agent_2']": 38,
+    "[]": 3
+   }
+  },
+  "diagnosis:grse_noids": {
+   "all": 51,
+   "relaxed": 42,
+   "original": 20,
+   "relaxed_by_layer": {
+    "all_empty": "24/28",
+    "mixed": "4/4",
+    "all_nonempty": "14/15"
+   },
+   "exact_U_relaxed": 33,
+   "U_outputs_relaxed": {
+    "['agent_1']": 36,
+    "['agent_1', 'agent_2']": 9,
+    "None": 1,
+    "[]": 1
+   },
+   "D_outputs_relaxed": {
+    "['agent_2']": 44,
+    "None": 1,
+    "['agent_1', 'agent_2']": 2
+   }
+  },
+  "diagnosis:grse_masked": {
+   "all": 3,
+   "relaxed": 3,
+   "original": 1,
+   "relaxed_by_layer": {
+    "all_empty": "0/28",
+    "mixed": "0/4",
+    "all_nonempty": "3/15"
+   },
+   "exact_U_relaxed": 3,
+   "U_outputs_relaxed": {
+    "['agent_2']": 42,
+    "[]": 1,
+    "['agent_1']": 3,
+    "['agent_1', 'agent_2']": 1
+   },
+   "D_outputs_relaxed": {
+    "['agent_2']": 39,
+    "None": 1,
+    "['agent_1', 'agent_2']": 5,
+    "[]": 1,
+    "['agent_1']": 1
+   }
+  },
+  "skill:maskills_single": {
+   "all": 6,
+   "relaxed": 6,
+   "original": 3,
+   "relaxed_by_layer": {
+    "all_empty": "5/28",
+    "mixed": "0/4",
+    "all_nonempty": "1/15"
+   },
+   "exact_U_relaxed": 6,
+   "U_outputs_relaxed": {
+    "None": 17,
+    "agent_1": 30
+   },
+   "D_outputs_relaxed": {
+    "None": 34,
+    "agent_2": 10,
+    "agent_1": 3
+   }
+  },
+  "skill:independent": {
+   "all": 9,
+   "relaxed": 9,
+   "original": 2,
+   "relaxed_by_layer": {
+    "all_empty": "7/28",
+    "mixed": "2/4",
+    "all_nonempty": "0/15"
+   },
+   "exact_U_relaxed": 9,
+   "U_outputs_relaxed": {
+    "agent_1": 22,
+    "None": 22,
+    "agent_2": 3
+   },
+   "D_outputs_relaxed": {
+    "agent_2": 16,
+    "None": 26,
+    "agent_1": 5
+   }
+  },
+  "skill:grse": {
+   "all": 4,
+   "relaxed": 4,
+   "original": 2,
+   "relaxed_by_layer": {
+    "all_empty": "2/28",
+    "mixed": "0/4",
+    "all_nonempty": "2/15"
+   },
+   "exact_U_relaxed": 4,
+   "U_outputs_relaxed": {
+    "None": 24,
+    "agent_1": 22,
+    "agent_2": 1
+   },
+   "D_outputs_relaxed": {
+    "agent_2": 11,
+    "None": 36
+   }
+  },
+  "skill:grse_wo": {
+   "all": 8,
+   "relaxed": 7,
+   "original": 2,
+   "relaxed_by_layer": {
+    "all_empty": "5/28",
+    "mixed": "1/4",
+    "all_nonempty": "1/15"
+   },
+   "exact_U_relaxed": 7,
+   "U_outputs_relaxed": {
+    "agent_1": 21,
+    "None": 26
+   },
+   "D_outputs_relaxed": {
+    "agent_2": 15,
+    "None": 32
+   }
+  },
+  "skill:grse_masked": {
+   "all": 0,
+   "relaxed": 0,
+   "original": 0,
+   "relaxed_by_layer": {
+    "all_empty": "0/28",
+    "mixed": "0/4",
+    "all_nonempty": "0/15"
+   },
+   "exact_U_relaxed": 0,
+   "U_outputs_relaxed": {
+    "agent_2": 14,
+    "None": 33
+   },
+   "D_outputs_relaxed": {
+    "None": 39,
+    "agent_2": 8
+   }
+  },
+  "skill:grse_noids": {
+   "all": 8,
+   "relaxed": 5,
+   "original": 4,
+   "relaxed_by_layer": {
+    "all_empty": "5/28",
+    "mixed": "0/4",
+    "all_nonempty": "0/15"
+   },
+   "exact_U_relaxed": 5,
+   "U_outputs_relaxed": {
+    "None": 24,
+    "agent_1": 23
+   },
+   "D_outputs_relaxed": {
+    "None": 38,
+    "agent_2": 9
+   }
+  },
+  "skill:skill_only": {
+   "all": 0,
+   "relaxed": 0,
+   "original": 0,
+   "relaxed_by_layer": {
+    "all_empty": "0/28",
+    "mixed": "0/4",
+    "all_nonempty": "0/15"
+   },
+   "exact_U_relaxed": 0,
+   "U_outputs_relaxed": {
+    "agent_1": 47
+   },
+   "D_outputs_relaxed": {
+    "agent_1": 47
+   }
+  },
+  "diagnosis:grse_single_union": {
+   "all": 56,
+   "relaxed": 47,
+   "original": 23,
+   "relaxed_by_layer": {
+    "all_empty": "28/28",
+    "mixed": "4/4",
+    "all_nonempty": "15/15"
+   },
+   "exact_U_relaxed": 29,
+   "U_outputs_relaxed": {
+    "['agent_1']": 29,
+    "['agent_1', 'agent_2']": 18
+   },
+   "D_outputs_relaxed": {
+    "['agent_2']": 47
+   }
+  },
+  "rule:all gold tokens in handoff -> agent_2 else agent_1": {
+   "all": 53,
+   "relaxed": 46,
+   "original": 23,
+   "relaxed_by_layer": {
+    "all_empty": "27/28",
+    "mixed": "4/4",
+    "all_nonempty": "15/15"
+   },
+   "exact_U_relaxed": 46,
+   "U_outputs_relaxed": {
+    "None": 47
+   },
+   "D_outputs_relaxed": {
+    "None": 47
+   }
+  },
+  "rule:>=50% gold tokens in handoff -> agent_2 else agent_1": {
+   "all": 53,
+   "relaxed": 44,
+   "original": 22,
+   "relaxed_by_layer": {
+    "all_empty": "28/28",
+    "mixed": "3/4",
+    "all_nonempty": "13/15"
+   },
+   "exact_U_relaxed": 44,
+   "U_outputs_relaxed": {
+    "None": 47
+   },
+   "D_outputs_relaxed": {
+    "None": 47
+   }
+  },
+  "rule:empty handoff -> agent_1": {
+   "all": 35,
+   "relaxed": 32,
+   "original": 16,
+   "relaxed_by_layer": {
+    "all_empty": "28/28",
+    "mixed": "4/4",
+    "all_nonempty": "0/15"
+   },
+   "exact_U_relaxed": 32,
+   "U_outputs_relaxed": {
+    "None": 47
+   },
+   "D_outputs_relaxed": {
+    "None": 47
+   }
+  }
+ },
+ "paired": {
+  "diagnosis:grse vs diagnosis:grse_single": {
+   "relaxed_strict": {
+    "only_diagnosis:grse": 9,
+    "only_diagnosis:grse_single": 0,
+    "both": 38,
+    "neither": 0
+   },
+   "relaxed_strict_all_nonempty": {
+    "only_diagnosis:grse": 5,
+    "only_diagnosis:grse_single": 0,
+    "both": 10,
+    "neither": 0
+   }
+  },
+  "diagnosis:grse vs diagnosis:grse_single_union": {
+   "relaxed_strict": {
+    "only_diagnosis:grse": 0,
+    "only_diagnosis:grse_single_union": 0,
+    "both": 47,
+    "neither": 0
+   },
+   "relaxed_strict_all_nonempty": {
+    "only_diagnosis:grse": 0,
+    "only_diagnosis:grse_single_union": 0,
+    "both": 15,
+    "neither": 0
+   }
+  },
+  "diagnosis:grse vs rule:all gold tokens in handoff -> agent_2 else agent_1": {
+   "relaxed_strict": {
+    "only_diagnosis:grse": 1,
+    "only_rule:all gold tokens in handoff -> agent_2 else agent_1": 0,
+    "both": 46,
+    "neither": 0
+   },
+   "relaxed_strict_all_nonempty": {
+    "only_diagnosis:grse": 0,
+    "only_rule:all gold tokens in handoff -> agent_2 else agent_1": 0,
+    "both": 15,
+    "neither": 0
+   }
+  },
+  "diagnosis:grse vs rule:empty handoff -> agent_1": {
+   "relaxed_strict": {
+    "only_diagnosis:grse": 15,
+    "only_rule:empty handoff -> agent_1": 0,
+    "both": 32,
+    "neither": 0
+   },
+   "relaxed_strict_all_nonempty": {
+    "only_diagnosis:grse": 15,
+    "only_rule:empty handoff -> agent_1": 0,
+    "both": 0,
+    "neither": 0
+   }
+  },
+  "diagnosis:grse vs diagnosis:grse_noids": {
+   "relaxed_strict": {
+    "only_diagnosis:grse": 5,
+    "only_diagnosis:grse_noids": 0,
+    "both": 42,
+    "neither": 0
+   },
+   "relaxed_strict_all_nonempty": {
+    "only_diagnosis:grse": 1,
+    "only_diagnosis:grse_noids": 0,
+    "both": 14,
+    "neither": 0
+   }
+  },
+  "diagnosis:grse vs diagnosis:grse_masked": {
+   "relaxed_strict": {
+    "only_diagnosis:grse": 44,
+    "only_diagnosis:grse_masked": 0,
+    "both": 3,
+    "neither": 0
+   },
+   "relaxed_strict_all_nonempty": {
+    "only_diagnosis:grse": 12,
+    "only_diagnosis:grse_masked": 0,
+    "both": 3,
+    "neither": 0
+   }
+  }
+ },
+ "status": {
+  "grse/D/repaired": 3,
+  "grse/D/valid": 53,
+  "grse/U/partial": 1,
+  "grse/U/repaired": 5,
+  "grse/U/valid": 50,
+  "grse_masked/D/invalid": 1,
+  "grse_masked/D/repaired": 1,
+  "grse_masked/D/valid": 54,
+  "grse_masked/U/repaired": 5,
+  "grse_masked/U/valid": 51,
+  "grse_noids/D/invalid": 1,
+  "grse_noids/D/repaired": 2,
+  "grse_noids/D/valid": 53,
+  "grse_noids/U/invalid": 1,
+  "grse_noids/U/repaired": 5,
+  "grse_noids/U/valid": 50,
+  "grse_single/D/valid": 56,
+  "grse_single/U/repaired": 3,
+  "grse_single/U/repaired,valid": 2,
+  "grse_single/U/valid": 51,
+  "grse_wo/D/ok": 56,
+  "grse_wo/U/ok": 56,
+  "independent/D/ok": 56,
+  "independent/U/ok": 56,
+  "maskills_single/D/ok": 56,
+  "maskills_single/U/ok": 56,
+  "skill_only/D/ok": 56,
+  "skill_only/U/ok": 56
+ }
+}

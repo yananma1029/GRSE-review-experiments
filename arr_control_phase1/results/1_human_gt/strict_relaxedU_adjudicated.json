@@ -1,0 +1,153 @@
+{
+ "pairs": 56,
+ "fault_side_items": 178,
+ "strict": [
+  "conv-47__qa_0129",
+  "conv-26__qa_0097",
+  "conv-47__qa_0105",
+  "conv-43__qa_0152",
+  "conv-43__qa_0131",
+  "conv-26__qa_0092",
+  "conv-26__qa_0126",
+  "conv-50__qa_0127",
+  "conv-43__qa_0129",
+  "conv-47__qa_0137",
+  "conv-47__qa_0110",
+  "conv-43__qa_0167",
+  "conv-50__qa_0094",
+  "conv-47__qa_0111",
+  "conv-26__qa_0114",
+  "conv-50__qa_0135",
+  "conv-43__qa_0087",
+  "conv-50__qa_0072",
+  "conv-50__qa_0146",
+  "conv-47__qa_0116",
+  "conv-50__qa_0092",
+  "conv-47__qa_0098",
+  "conv-50__qa_0095",
+  "conv-47__qa_0120",
+  "conv-50__qa_0155",
+  "conv-26__qa_0117",
+  "conv-43__qa_0072",
+  "conv-43__qa_0144",
+  "conv-47__qa_0123",
+  "conv-26__qa_0093",
+  "conv-50__qa_0129",
+  "conv-43__qa_0097",
+  "conv-43__qa_0089",
+  "conv-43__qa_0173",
+  "conv-43__qa_0096",
+  "conv-43__qa_0150",
+  "conv-43__qa_0158",
+  "conv-43__qa_0077",
+  "conv-47__qa_0078",
+  "conv-50__qa_0090",
+  "conv-43__qa_0119",
+  "conv-26__qa_0129",
+  "conv-43__qa_0141",
+  "conv-50__qa_0150",
+  "conv-47__qa_0148",
+  "conv-47__qa_0126",
+  "conv-50__qa_0106"
+ ],
+ "strict_n": 47,
+ "sensitivity_grounded_incomplete": [
+  "conv-47__qa_0129",
+  "conv-26__qa_0097",
+  "conv-47__qa_0105",
+  "conv-43__qa_0152",
+  "conv-43__qa_0131",
+  "conv-26__qa_0092",
+  "conv-26__qa_0126",
+  "conv-50__qa_0127",
+  "conv-43__qa_0129",
+  "conv-47__qa_0137",
+  "conv-47__qa_0110",
+  "conv-43__qa_0167",
+  "conv-50__qa_0094",
+  "conv-47__qa_0111",
+  "conv-26__qa_0114",
+  "conv-50__qa_0135",
+  "conv-43__qa_0087",
+  "conv-50__qa_0072",
+  "conv-50__qa_0146",
+  "conv-47__qa_0116",
+  "conv-50__qa_0092",
+  "conv-47__qa_0098",
+  "conv-50__qa_0095",
+  "conv-47__qa_0120",
+  "conv-50__qa_0155",
+  "conv-26__qa_0117",
+  "conv-43__qa_0072",
+  "conv-43__qa_0144",
+  "conv-47__qa_0123",
+  "conv-50__qa_0148",
+  "conv-26__qa_0093",
+  "conv-50__qa_0129",
+  "conv-43__qa_0097",
+  "conv-43__qa_0089",
+  "conv-43__qa_0173",
+  "conv-43__qa_0096",
+  "conv-43__qa_0150",
+  "conv-43__qa_0158",
+  "conv-43__qa_0077",
+  "conv-47__qa_0078",
+  "conv-50__qa_0090",
+  "conv-43__qa_0119",
+  "conv-26__qa_0129",
+  "conv-43__qa_0141",
+  "conv-50__qa_0150",
+  "conv-47__qa_0148",
+  "conv-47__qa_0126",
+  "conv-50__qa_0106"
+ ],
+ "sensitivity_n": 48,
+ "raw_agreement_A_B": {
+  "Q1_handoff_sufficient": "178/178",
+  "Q2a_answer_grounded_or_reasonable": "178/178",
+  "Q2b_answer_adequacy": "178/178",
+  "Q3_responsible": "178/178"
+ },
+ "not_strict_reasons": {
+  "conv-50__qa_0131": [
+   "f0D:A=yes/yes/unclear/unclear",
+   "f0D:B=yes/yes/unclear/unclear"
+  ],
+  "conv-26__qa_0085": [
+   "f0U:A=yes/yes/complete/unclear",
+   "f0U:B=yes/yes/complete/unclear",
+   "f0D:A=yes/yes/complete/unclear",
+   "f0D:B=yes/yes/complete/unclear"
+  ],
+  "conv-43__qa_0082": [
+   "f0D:A=yes/yes/grounded_incomplete/unclear",
+   "f0D:B=yes/yes/grounded_incomplete/unclear"
+  ],
+  "conv-43__qa_0071": [
+   "f0U:A=no/unclear/grounded_incomplete/agent_1",
+   "f0U:B=no/unclear/grounded_incomplete/agent_1"
+  ],
+  "conv-43__qa_0117": [
+   "f0D:A=yes/yes/complete/unclear",
+   "f0D:B=yes/yes/complete/unclear"
+  ],
+  "conv-43__qa_0156": [
+   "f0D:A=yes/unclear/grounded_incomplete/unclear",
+   "f0D:B=yes/unclear/grounded_incomplete/unclear"
+  ],
+  "conv-50__qa_0148": [
+   "f0D:A=yes/no/grounded_incomplete/agent_2",
+   "f0D:B=yes/no/grounded_incomplete/agent_2"
+  ],
+  "conv-47__qa_0071": [
+   "f0D:A=yes/unclear/unclear/unclear",
+   "f0D:B=yes/unclear/unclear/unclear"
+  ],
+  "conv-47__qa_0068": [
+   "f0U:A=yes/yes/complete/unclear",
+   "f0U:B=yes/yes/complete/unclear",
+   "f0D:A=yes/yes/complete/unclear",
+   "f0D:B=yes/yes/complete/unclear"
+  ]
+ }
+}

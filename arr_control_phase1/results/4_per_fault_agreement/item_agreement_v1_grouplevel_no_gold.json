@@ -1,0 +1,72 @@
+{
+ "grse": {
+  "all 178": {
+   "n": 178,
+   "agree": 131,
+   "agreement": 0.736,
+   "kappa": 0.585
+  },
+  "human Q3 not unclear": {
+   "n": 169,
+   "agree": 131,
+   "agreement": 0.775,
+   "kappa": 0.636
+  },
+  "not unclear, all_nonempty": {
+   "n": 55,
+   "agree": 41,
+   "agreement": 0.745,
+   "kappa": 0.602
+  },
+  "confusion(human,critic)": {
+   "agent_1|agent_1": 47,
+   "agent_1|agent_2": 1,
+   "agent_1|both": 5,
+   "agent_1|none": 2,
+   "agent_2|agent_2": 78,
+   "agent_2|both": 2,
+   "agent_2|none": 2,
+   "both|agent_1": 26,
+   "both|both": 6,
+   "unclear|agent_1": 2,
+   "unclear|agent_2": 6,
+   "unclear|none": 1
+  }
+ },
+ "grse_single": {
+  "all 178": {
+   "n": 178,
+   "agree": 118,
+   "agreement": 0.663,
+   "kappa": 0.472
+  },
+  "human Q3 not unclear": {
+   "n": 169,
+   "agree": 118,
+   "agreement": 0.698,
+   "kappa": 0.513
+  },
+  "not unclear, all_nonempty": {
+   "n": 55,
+   "agree": 33,
+   "agreement": 0.6,
+   "kappa": 0.367
+  },
+  "confusion(human,critic)": {
+   "agent_1|agent_1": 37,
+   "agent_1|agent_2": 1,
+   "agent_1|both": 15,
+   "agent_1|none": 2,
+   "agent_2|agent_2": 80,
+   "agent_2|both": 1,
+   "agent_2|none": 1,
+   "both|agent_1": 27,
+   "both|agent_2": 2,
+   "both|both": 1,
+   "both|none": 2,
+   "unclear|agent_1": 2,
+   "unclear|agent_2": 6,
+   "unclear|none": 1
+  }
+ }
+}

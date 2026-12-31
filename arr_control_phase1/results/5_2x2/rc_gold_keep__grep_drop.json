@@ -1,0 +1,26 @@
+{
+ "grse": {
+  "all": {
+   "n": 169,
+   "agreement": 0.882,
+   "kappa": 0.787
+  },
+  "all_nonempty": {
+   "n": 55,
+   "agreement": 0.8,
+   "kappa": 0.662
+  }
+ },
+ "grse_single": {
+  "all": {
+   "n": 169,
+   "agreement": 0.994,
+   "kappa": 0.988
+  },
+  "all_nonempty": {
+   "n": 55,
+   "agreement": 1.0,
+   "kappa": 1.0
+  }
+ }
+}

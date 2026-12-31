@@ -70,6 +70,7 @@
 - `filled/`：审阅者交回的表，A 表第二页 `after_agreement` 记录分歧与共识。
 - `filled_raw_archive_20261230/`：只读存档，含原始两表和共识后的 A 表，附 MD5SUMS。
 - `credit_assignment_20261230/`：本次归因实验的全部结果，见其中 README。`1_human_gt/` 为原始与共识 CSV、两套标准的 strict JSON、对齐与生成脚本；`2_critic_with_gold/`、`3_critic_no_gold/` 为两轮 critic 的原始输出与统计；`4_per_fault_agreement/` 为逐故障一致率。附 MD5SUMS。
+- 本仓库 [results/](results/)：上述各项的汇总统计（不含标注表、密钥和原始输出），文件夹名与 rohpc 相同。
 
 ## critic 对比结果（2026-12-30）
 
